@@ -58,7 +58,7 @@ namespace App\Console\Commands {
                 }
             }
 
-            $this->components->info('Application refreshed successfully!');
+            $this->components->info('Application build was successful!');
 
             return self::SUCCESS;
         }
