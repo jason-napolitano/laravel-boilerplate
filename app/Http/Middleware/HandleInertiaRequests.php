@@ -2,6 +2,8 @@
 
 namespace App\Http\Middleware {
 
+    use App\Http\Resources\UserResource;
+    use Illuminate\Contracts\Auth\Authenticatable;
     use Illuminate\Database\Eloquent\Model;
     use App\Services\SettingsService;
     use Illuminate\Http\Request;
@@ -9,29 +11,19 @@ namespace App\Http\Middleware {
 
     class HandleInertiaRequests extends Middleware
     {
-        public function version(Request $request): ?string
-        {
-            return parent::version($request);
-        }
-
         public function share(Request $request): array
         {
             return [
-                ...parent::share($request),
-                'auth'              => [
-                    'model_permissions' => fn () => $this->getModelPermissions($request),
-                    'permissions' => fn () => $request->user()
-                        ? $request->user()->getPermissionsViaRoles()
-                        : [],
-                    'user'        => fn () => $request->user()
-                        ? $request->user()->only('id', 'name', 'email')
-                        : null,
+                'auth'     => [
+                    'model_permissions' => fn() => $this->modelPermissions($request),
+                    'permissions'       => fn() => $this->userPermissions($request),
+                    'user'              => fn() => $this->currentUser($request),
                 ],
-                'settings'          => fn () => app(SettingsService::class),
+                'settings' => fn() => app(SettingsService::class),
             ];
         }
 
-        protected function getModelPermissions(Request $request): ?array
+        private function modelPermissions(Request $request): ?array
         {
             $user = $request->user();
 
@@ -39,9 +31,9 @@ namespace App\Http\Middleware {
                 return null;
             }
 
-            // Find the first route-bound Eloquent model.
+            // find the first route-bound eloquent model.
             $model = collect($request->route()?->parameters() ?? [])->first(
-                fn ($parameter) => $parameter instanceof Model
+                fn($parameter) => $parameter instanceof Model
             );
 
             if (!$model) {
@@ -63,6 +55,19 @@ namespace App\Http\Middleware {
                 'id'          => $model->getKey(),
                 'permissions' => $permissions,
             ];
+        }
+
+        private function userPermissions($request): array
+        {
+            return $request->user() ? [
+                ...$request->user()->getPermissionsViaRoles(),
+                ...$request->user()->getPermissionNames()
+            ] : [];
+        }
+
+        private function currentUser($request)
+        {
+            return $request->user() ? $request->user()?->toResource()->resolve($request) : null;
         }
     }
 }

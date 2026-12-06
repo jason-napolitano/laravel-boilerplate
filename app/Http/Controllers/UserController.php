@@ -4,7 +4,9 @@ namespace App\Http\Controllers {
 
     use Illuminate\Routing\Attributes\Controllers\Authorize;
     use App\Http\Traits\ManagesAuthentication;
+    use App\Http\Traits\ResolvesResources;
     use Illuminate\Support\Facades\Gate;
+    use App\Http\Resources\UserResource;
     use Illuminate\Http\Request;
     use App\Http\Requests;
     use Inertia\Response;
@@ -14,6 +16,7 @@ namespace App\Http\Controllers {
     class UserController extends Controller
     {
         use ManagesAuthentication;
+        use ResolvesResources;
 
         #[Authorize('viewAny', Models\User::class)]
         public function index(): Response
@@ -28,10 +31,12 @@ namespace App\Http\Controllers {
         #[Authorize('view', 'user')]
         public function show(Models\User $user): Response
         {
-            $permissions = Models\Permission::whereNot('name', 'view_dashboard')->get()->load('roles');
             $passkeys = $user->passkeys()->get(['id', 'name', 'created_at', 'last_used_at',]);
 
-            return inertia('users/show', compact('user', 'permissions', 'passkeys'));
+            return inertia('users/show', [
+                'user'     => $this->resource(UserResource::class, $user),
+                'passkeys' => $passkeys,
+            ]);
         }
 
         public function store(Requests\Users\CreateUserRequest $request): Http\RedirectResponse
@@ -54,7 +59,7 @@ namespace App\Http\Controllers {
         {
             if ($user->is(user())) {
                 $this->logoutAction(
-                    static fn () => $user->delete()
+                    static fn() => $user->delete()
                 );
                 return to_route('login');
             }
