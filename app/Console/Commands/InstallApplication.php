@@ -37,12 +37,14 @@ namespace App\Console\Commands {
                 return Process::path(base_path())->run('php artisan storage:link')->successful();
             });
 
-            // refresh and seed database.
+            // migrate the database.
             $this->components->task('Running the migrations', function () {
                 Artisan::call('migrate:fresh');
 
                 return Artisan::output();
             });
+
+            // seed the database.
             $this->components->task('Seeding the database', function () {
                 Artisan::call('db:seed');
 

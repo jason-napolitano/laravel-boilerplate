@@ -14,7 +14,7 @@
 
 ## Setup
 
-### `php artisan app:install`
+#### `php artisan app:install`
 
 ```bash
 $ php artisan app:install
@@ -45,38 +45,38 @@ $ php artisan migrate:fresh --seed
 
 ## Custom Commands
 
-### `php artisan app:build`
+#### `php artisan app:build`
 > Runs the application build process - with optional production asset bundling
 
 ```bash
-php artisan app:build
+$ php artisan app:build
 ```
 
-### `php artisan clear:inertia`
+#### `php artisan clear:inertia`
 > Clears `storage/inertia-devtools`
 
 ```bash
-php artisan clear:inertia
+$ php artisan clear:inertia
 
 ```
 
-### `php artisan clear:debugbar`
+#### `php artisan clear:debugbar`
 > Clears `storage/debugbar`
 
 ```bash
-php artisan clear:debugbar
+$ php artisan clear:debugbar
 ```
 
-### `php artisan clear:views`
+#### `php artisan clear:views`
 > Clears `storage/framework/views`
 
 ```bash
-php artisan clear:views
+$ php artisan clear:views
 ```
 
-### `php artisan optimize:all`
+#### `php artisan optimize:all`
 > Runs all the commands above, alongside `php artisan optimize:clear`
 
 ```bash
-php artisan optimize:all
+$ php artisan optimize:all
 ```
