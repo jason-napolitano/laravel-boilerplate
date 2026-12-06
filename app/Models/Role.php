@@ -10,7 +10,7 @@ namespace App\Models {
      */
     class Role extends BaseRole
     {
-        use Support\FormatsDates;
+        use Traits\FormatsDates;
 
         public function name(): Attribute
         {

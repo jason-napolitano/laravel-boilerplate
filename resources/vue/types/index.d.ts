@@ -4,6 +4,11 @@ export interface SharedData extends PageProps {
     auth: {
         permissions: Permission[] | []
         user: User | null
+        model_permissions: {
+            type: string
+            id: number | string
+            permissions: Permission[]
+        } | null
     }
     settings: Settings
 }

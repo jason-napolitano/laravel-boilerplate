@@ -2,23 +2,26 @@
 
 namespace App\Policies {
 
+    use App\Policies\Traits\ChecksIfAllowed;
     use App\Models;
 
     class CategoryPolicy
     {
-        public function update(Models\User $user, Models\Category $category): bool
+        use ChecksIfAllowed;
+
+        public function view(Models\User $user, Models\Category $category): bool
         {
-            return $user->hasModelPermission('update', $category);
+            return $this->allows($user, 'read', $category);
         }
 
-        public function read(Models\User $user, Models\Category $category): bool
+        public function update(Models\User $user, Models\Category $category): bool
         {
-            return $user->hasModelPermission('read', $category);
+            return $this->allows($user, 'update', $category);
         }
 
         public function delete(Models\User $user, Models\Category $category): bool
         {
-            return $user->hasModelPermission('delete', $category);
+            return $this->allows($user, 'delete', $category);
         }
     }
 }

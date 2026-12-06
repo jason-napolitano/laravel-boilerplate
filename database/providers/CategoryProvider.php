@@ -2,9 +2,9 @@
 
 namespace Database\Providers {
 
-    use Faker\Provider\Base;
+    use Faker\Provider\Base as BaseProvider;
 
-    class CategoryProvider extends Base
+    class CategoryProvider extends BaseProvider
     {
         protected static array $categories = [
             'Electronics',

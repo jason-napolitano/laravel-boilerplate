@@ -4,53 +4,48 @@ import { router } from '@inertiajs/vue3'
 export function useAuth() {
     // ---------------------------------------------
     // auth object
-    const { auth } = usePage<SharedData>().props
+    const page = usePage<SharedData>()
+
+    const auth = computed(() => page.props.auth)
 
     // ---------------------------------------------
     // is a user logged in?
-    const loggedIn: boolean = !!auth.user
+    const loggedIn: boolean = !!auth.value.user
 
     /** --------------------------------------------
      * Is `user` the same user being passed through the
      * request pipeline
      */
     function isCurrentUser(user: User): boolean {
-        return auth.user['id'] === user['id']
+        return auth.value.user['id'] === user['id']
     }
 
     /** --------------------------------------------
      * Can a user perform a certain action (or actions)?
      */
-    function can(permissions: string[] | string): boolean {
-        // if the permissions prop passed by inertia is not
-        // an empty array
-        if (auth.permissions.length) {
-            // generate an empty data array
-            const data: string[] = []
+    function can(permissions: string | string[], model?: { id: number | string }): boolean {
+        const globalPermissions = auth.value.permissions.map((permission) => permission.name)
 
-            // add permission names to that array
-            auth.permissions.forEach((prop: { name: string }) => {
-                data.push(prop.name.toLowerCase())
-            })
+        const modelPermissions = (model && auth.value.model_permissions?.id === model.id ? auth.value.model_permissions.permissions : []).map(
+            (permission) => permission.name,
+        )
 
-            // if `permissions` is a string
-            if (typeof permissions === 'string') {
-                // run this check
-                return data.includes(permissions) || data.includes('*')
-            }
-            // otherwise, run this check
-            return permissions.every((permission: string) => data.includes(permission)) || data.includes('*')
+        const available = [...globalPermissions, ...modelPermissions]
+
+        if (available.includes('*')) {
+            return true
         }
-        // if the permissions prop passed by inertia is not set
-        // default to false
-        return false
+
+        const requested = typeof permissions === 'string' ? [permissions] : permissions
+
+        return requested.every((permission) => available.includes(permission))
     }
 
     /** --------------------------------------------
      * Return the opposite of `can()`
      */
-    function cannot(permissions: string[] | string): boolean {
-        return !can(permissions)
+    function cannot(permissions: string[] | string, model?: { id: number | string }): boolean {
+        return !can(permissions, model)
     }
 
     /** --------------------------------------------

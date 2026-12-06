@@ -53,6 +53,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
                 ->name('permissions.store');
         });
 
+        Route::patch('users/{user}/model-permissions', Controllers\UserModelPermissionController::class)
+            ->name('users.model-permissions.update');
+
         // ------------------------------------------------------------------------
         // settings
         Route::prefix('settings')->group(function () {
@@ -66,12 +69,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
                 ->name('settings.update-logo');
         });
     });
-
-    Route::patch(
-        'users/{user}/model-permissions', [Controllers\UserModelPermissionController::class, 'update'])
-        ->name('users.model-permissions.update');
-
-
 
 
 

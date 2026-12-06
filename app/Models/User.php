@@ -2,7 +2,6 @@
 
 namespace App\Models {
 
-    use Illuminate\Database\Eloquent\Relations\MorphMany;
     use Illuminate\Foundation\Auth\User as Authenticatable;
     use Illuminate\Database\Eloquent\Attributes\UsePolicy;
     use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -15,8 +14,6 @@ namespace App\Models {
     use Illuminate\Notifications\Notifiable;
     use Illuminate\Database\Eloquent\Model;
     use Spatie\Permission\Traits\HasRoles;
-    use App\Models\Support\ManagesImages;
-    use App\Models\Support\FormatsDates;
     use App\Policies\UserPolicy;
 
     /**
@@ -27,8 +24,8 @@ namespace App\Models {
     class User extends Authenticatable implements PasskeyUser
     {
         use PasskeyAuthenticatable;
-        use ManagesImages;
-        use FormatsDates;
+        use Traits\ManagesImages;
+        use Traits\FormatsDates;
         use Notifiable;
         use HasFactory;
         use HasRoles;
@@ -90,7 +87,7 @@ namespace App\Models {
 
         public function hasModelPermission(string $permission, BaseModel $model): bool
         {
-            return $this->modelPermissions()->whereHas('permission', fn($query) => $query->where('name', $permission))
+            return $this->modelPermissions()->whereHas('permission', fn ($query) => $query->where('name', $permission))
                 ->where('permissionable_type', $model->getMorphClass())
                 ->where('permissionable_id', $model->getKey())
                 ->exists();

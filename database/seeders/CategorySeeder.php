@@ -1,18 +1,18 @@
 <?php
 
-namespace Database\Seeders;
+namespace Database\Seeders {
 
-use App\Models\Category;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
-use Illuminate\Database\Seeder;
+    use Illuminate\Database\Seeder;
+    use App\Models\Category;
 
-class CategorySeeder extends Seeder
-{
-    /**
-     * Run the database seeds.
-     */
-    public function run(): void
+    class CategorySeeder extends Seeder
     {
-        Category::factory(150)->create();
+        /**
+         * Run the database seeds.
+         */
+        public function run(): void
+        {
+            Category::factory(25)->create();
+        }
     }
 }

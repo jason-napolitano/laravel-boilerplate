@@ -6,7 +6,6 @@ use Laravel\Sanctum\Http\Middleware\AuthenticateSession;
 use Laravel\Sanctum\Sanctum;
 
 return [
-
     /*
     |--------------------------------------------------------------------------
     | Stateful Domains
@@ -17,8 +16,7 @@ return [
     | and production domains which access your API via a frontend SPA.
     |
     */
-
-    'stateful' => explode(',', env('SANCTUM_STATEFUL_DOMAINS', sprintf(
+    'stateful'     => explode(',', env('SANCTUM_STATEFUL_DOMAINS', sprintf(
         '%s%s',
         'localhost,localhost:3000,127.0.0.1,127.0.0.1:8000,::1',
         Sanctum::currentApplicationUrlWithPort(),
@@ -36,8 +34,7 @@ return [
     | token that's present on an incoming request for authentication.
     |
     */
-
-    'guard' => ['web'],
+    'guard'        => ['web'],
 
     /*
     |--------------------------------------------------------------------------
@@ -49,8 +46,7 @@ return [
     | "expires_at" attribute, but first-party sessions are not affected.
     |
     */
-
-    'expiration' => null,
+    'expiration'   => null,
 
     /*
     |--------------------------------------------------------------------------
@@ -64,7 +60,6 @@ return [
     | See: https://docs.github.com/en/code-security/secret-scanning/about-secret-scanning
     |
     */
-
     'token_prefix' => env('SANCTUM_TOKEN_PREFIX', ''),
 
     /*
@@ -77,11 +72,9 @@ return [
     | request. You may change the middleware listed below as required.
     |
     */
-
-    'middleware' => [
+    'middleware'   => [
         'authenticate_session' => AuthenticateSession::class,
-        'encrypt_cookies' => EncryptCookies::class,
-        'validate_csrf_token' => ValidateCsrfToken::class,
+        'encrypt_cookies'      => EncryptCookies::class,
+        'validate_csrf_token'  => ValidateCsrfToken::class,
     ],
-
 ];

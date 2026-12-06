@@ -1,18 +1,22 @@
 <template>
     <dashboard-layout title="Categories">
-        <div class="flex flex-col gap-2">
-            <Link :href="route('categories.show', category)" v-for="category in props.categories">
-                {{ category['name'] }}
-            </Link>
-        </div>
+        <el-table :data="props.categories">
+            <el-table-column label="Category Name">
+                <template #default="scope">
+                    <page-link href="categories.show" :data="scope.row" :text="scope.row.name" />
+                </template>
+            </el-table-column>
+            <el-table-column label="Created" prop="created_at" />
+            <el-table-column label="Updated" prop="updated_at" />
+        </el-table>
     </dashboard-layout>
 </template>
 
 <script setup lang="ts">
 // --------------------------------------------------------
 // imports
+import PageLink from '@/components/links/page-link.vue'
 import { DatabaseRecord } from '@/types'
-import { Link } from '@inertiajs/vue3'
 
 // --------------------------------------------------------
 // component props
@@ -23,7 +27,4 @@ interface Category extends DatabaseRecord {
 const props = defineProps<{
     categories: Category[]
 }>()
-
-// --------------------------------------------------------
-// composables
 </script>

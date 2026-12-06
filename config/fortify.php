@@ -14,7 +14,7 @@ return [
     | guards that is already present in your "auth" configuration file.
     |
     */
-    'guard' => 'web',
+    'guard'               => 'web',
 
     /*
     |--------------------------------------------------------------------------
@@ -26,7 +26,7 @@ return [
     | of your password brokers setup in your "auth" configuration file.
     |
     */
-    'passwords' => 'users',
+    'passwords'           => 'users',
 
     /*
     |--------------------------------------------------------------------------
@@ -42,8 +42,8 @@ return [
     | another name for the field you may define it below as needed.
     |
     */
-    'username' => 'email',
-    'email' => 'email',
+    'username'            => 'email',
+    'email'               => 'email',
 
     /*
     |--------------------------------------------------------------------------
@@ -67,7 +67,7 @@ return [
     | and the user is authenticated. You are free to change this value.
     |
     */
-    'home' => '/dashboard',
+    'home'                => '/dashboard',
 
     /*
     |--------------------------------------------------------------------------
@@ -79,8 +79,8 @@ return [
     | subdomain under which all of the Fortify routes will be available.
     |
     */
-    'prefix' => '',
-    'domain' => null,
+    'prefix'              => '',
+    'domain'              => null,
 
     /*
     |--------------------------------------------------------------------------
@@ -92,7 +92,7 @@ return [
     | these middleware but typically this provided default is preferred.
     |
     */
-    'middleware' => ['web'],
+    'middleware'          => ['web'],
 
     /*
     |--------------------------------------------------------------------------
@@ -104,7 +104,7 @@ return [
     | specify a custom rate limiter to call then you may specify it here.
     |
     */
-    'limiters' => [
+    'limiters'            => [
         'login'      => 'login',
         'two-factor' => 'two-factor',
         'passkeys'   => 'passkeys',
@@ -120,7 +120,7 @@ return [
     | especially true if you're writing a custom single-page application.
     |
     */
-    'views' => true,
+    'views'               => true,
 
     /*
     |--------------------------------------------------------------------------
@@ -132,7 +132,7 @@ return [
     | they use public-key cryptography - making them immune to breaches.
     |
     */
-    'passkeys' => [
+    'passkeys'            => [
         'relying_party_id'   => parse_url(config('app.url'), PHP_URL_HOST),
         'allowed_origins'    => ['http://localhost:8000', config('app.url')],
         'user_handle_secret' => env('PASSKEYS_USER_HANDLE_SECRET', config('app.key')),
@@ -149,7 +149,7 @@ return [
     | these features or you can even remove all of these if you need to.
     |
     */
-    'features' => [
+    'features'            => [
         // Features::registration(),
         // Features::resetPasswords(),
         // Features::emailVerification(),

@@ -12,8 +12,8 @@ namespace App\Models {
     {
         use Eloquent\Factories\HasFactory;
         use Eloquent\Concerns\HasUuids;
-        use Support\ManagesImages;
+        use Traits\ManagesImages;
         use Eloquent\SoftDeletes;
-        use Support\FormatsDates;
+        use Traits\FormatsDates;
     }
 }

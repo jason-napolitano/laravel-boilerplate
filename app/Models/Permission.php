@@ -10,7 +10,7 @@ namespace App\Models {
      */
     class Permission extends BasePermission
     {
-        use Support\FormatsDates;
+        use Traits\FormatsDates;
 
         protected function name(): Attribute
         {

@@ -2,7 +2,7 @@
 
 namespace App\Models {
 
-    use App\Models\Support\HasPermissions;
+    use App\Models\Traits\HasPermissions;
 
     class Category extends BaseModel
     {

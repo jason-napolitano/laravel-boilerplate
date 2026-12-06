@@ -3,12 +3,15 @@
 namespace App\Http\Controllers\Auth {
 
     use App\Http\Requests\Auth\MemberLoginRequest;
+    use App\Http\Traits\ManagesAuthentication;
     use Illuminate\Http\RedirectResponse;
     use App\Http\Controllers\Controller;
     use Inertia\Response;
 
     class AuthenticationController extends Controller
     {
+        use ManagesAuthentication;
+
         public function index(): Response
         {
             return inertia('auth/login');
@@ -26,7 +29,8 @@ namespace App\Http\Controllers\Auth {
 
         public function destroy(): RedirectResponse
         {
-            logout_action();
+            $this->logoutAction();
+
             return to_route('login');
         }
     }

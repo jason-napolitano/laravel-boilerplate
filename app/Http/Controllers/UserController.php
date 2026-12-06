@@ -3,6 +3,7 @@
 namespace App\Http\Controllers {
 
     use Illuminate\Routing\Attributes\Controllers\Authorize;
+    use App\Http\Traits\ManagesAuthentication;
     use Illuminate\Support\Facades\Gate;
     use Illuminate\Http\Request;
     use App\Http\Requests;
@@ -12,6 +13,8 @@ namespace App\Http\Controllers {
 
     class UserController extends Controller
     {
+        use ManagesAuthentication;
+
         #[Authorize('viewAny', Models\User::class)]
         public function index(): Response
         {
@@ -50,7 +53,9 @@ namespace App\Http\Controllers {
         public function destroy(Models\User $user): Http\RedirectResponse
         {
             if ($user->is(user())) {
-                logout_action(static fn () => $user->delete());
+                $this->logoutAction(
+                    static fn () => $user->delete()
+                );
                 return to_route('login');
             }
 

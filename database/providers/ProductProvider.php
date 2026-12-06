@@ -2,9 +2,9 @@
 
 namespace Database\Providers {
 
-    use Faker\Provider\Base;
+    use Faker\Provider\Base as BaseProvider;
 
-    class ProductProvider extends Base
+    class ProductProvider extends BaseProvider
     {
         protected static array $products = [
             'Wireless Bluetooth Headphones',

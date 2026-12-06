@@ -7,7 +7,6 @@ namespace App\Providers {
 
     class FakerServiceProvider extends Support\ServiceProvider
     {
-
         /**
          * Bootstrap services.
          */

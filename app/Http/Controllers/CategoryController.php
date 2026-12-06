@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers {
 
-    use App\Http\Controllers\Support\ManagesModelPermissions;
-    use App\Models;
-    use Illuminate\Routing\Attributes\Controllers\Authorize;
+    use App\Http\Traits\ManagesModelPermissions;
+    use Illuminate\Routing\Attributes;
     use Inertia\Response;
+    use App\Models;
 
     class CategoryController extends Controller
     {
@@ -17,7 +17,7 @@ namespace App\Http\Controllers {
             return inertia('categories/index', compact('categories'));
         }
 
-        #[Authorize('read', 'category')]
+        #[Attributes\Controllers\Authorize('view', 'category')]
         public function show(Models\Category $category): Response
         {
             return inertia('categories/show', $this->modelPermissionData($category));

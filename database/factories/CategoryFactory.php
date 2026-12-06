@@ -2,7 +2,6 @@
 
 namespace Database\Factories {
 
-    use App\Models\Category;
     use Illuminate\Database;
 
     class CategoryFactory extends Database\Eloquent\Factories\Factory

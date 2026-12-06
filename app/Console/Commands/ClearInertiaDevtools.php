@@ -2,9 +2,9 @@
 
 namespace App\Console\Commands {
 
-    use App\Console\Commands\Support\ClearsDirectory;
     use Illuminate\Console\Attributes\Description;
     use Illuminate\Console\Attributes\Signature;
+    use App\Console\Traits\ClearsDirectory;
     use Illuminate\Console\Command;
 
     #[Signature('clear:inertia')]

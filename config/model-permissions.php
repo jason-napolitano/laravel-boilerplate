@@ -4,7 +4,6 @@ return [
     'models' => [
         'category' => \App\Models\Category::class,
     ],
-
     'permissions' => [
         'read',
         'update',

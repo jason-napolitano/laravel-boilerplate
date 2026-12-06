@@ -5,6 +5,7 @@ namespace App\Http\Controllers {
     use Illuminate\Routing\Attributes\Controllers\Authorize;
     use App\Services\ModelPermissionService;
     use Illuminate\Database\Eloquent\Model;
+    use Illuminate\Http\RedirectResponse;
     use Illuminate\Validation\Rule;
     use Illuminate\Http\Request;
     use App\Models\User;
@@ -12,7 +13,7 @@ namespace App\Http\Controllers {
     class UserModelPermissionController extends Controller
     {
         #[Authorize('managePermissions', 'user')]
-        public function update(Request $request, User $user, ModelPermissionService $service)
+        public function __invoke(Request $request, User $user, ModelPermissionService $service): RedirectResponse
         {
             $validated = $request->validate([
                 'model_type' => ['required', Rule::in(array_keys(config('model-permissions.models')))],

@@ -4,8 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration
-{
+return new class () extends Migration {
     /**
      * Run the migrations.
      */
@@ -17,7 +16,6 @@ return new class extends Migration
             $table->foreignUuid('permission_id')->constrained('permissions')->cascadeOnDelete();
             $table->morphs('permissionable');
             $table->timestamps();
-            $table->softDeletes();
 
             $table->unique([
                 'user_id',
