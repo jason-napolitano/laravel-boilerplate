@@ -3,8 +3,8 @@ export function useString() {
      * Truncate a string and add an ellipsis to the
      * end of it
      */
-    function truncate(input: string, n: number = 55, end: string | null = '...'): string {
-        return input.length > 5 ? input.substring(0, n) + end : (input ?? '')
+    function truncate(input: string, n: number = 55, length = 5, end: string | null = '...'): string {
+        return input.length > length ? input.substring(0, n) + end : (input ?? '')
     }
 
     /** --------------------------------------------

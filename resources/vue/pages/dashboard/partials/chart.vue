@@ -4,14 +4,14 @@
             <span v-text="props.label"></span>
             <span v-if="props.showCount">({{ count }})</span>
         </div>
-        <BarChart v-bind="barChartProps" :options="chartOptions" css-classes="border border-stone-200 p-2" />
+        <LineChart v-bind="lineChartProps" :options="chartOptions" css-classes="border border-stone-200 p-2" />
     </div>
 </template>
 
 <script setup lang="ts">
 // --------------------------------------------------------
 // imports
-import { BarChart, useBarChart } from 'vue-chart-3'
+import { LineChart, useLineChart } from 'vue-chart-3'
 import { Chart, registerables } from 'chart.js'
 
 // --------------------------------------------------------
@@ -81,7 +81,7 @@ const chartData = computed(() => ({
     ],
 }))
 
-const { barChartProps } = useBarChart({
+const { lineChartProps } = useLineChart({
     chartData,
 })
 
