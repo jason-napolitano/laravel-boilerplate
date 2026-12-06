@@ -4,12 +4,11 @@ namespace App\Console\Commands {
 
     use Illuminate\Console\Attributes\Description;
     use Illuminate\Console\Attributes\Signature;
-    use Illuminate\Support\Facades\Artisan;
     use Symfony\Component\Process\Process;
     use Illuminate\Console\Command;
 
     #[Signature('app:build')]
-    #[Description('Rebuilds the application by running migrations, seeds and clearing all caches')]
+    #[Description('Builds the application by running migrations, seeders, clearing all caches and optionally building production assets.')]
     class BuildApplication extends Command
     {
         /**
