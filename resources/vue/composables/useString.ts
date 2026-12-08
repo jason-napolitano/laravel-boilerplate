@@ -32,12 +32,17 @@ export function useString() {
      * Converts the first letter of each word in
      * a multi-word string to uppercase
      */
-    function toTitleCase(phrase: string): string {
-        return phrase
+    const toTitleCase = (value: string) => {
+        if (typeof value !== 'string' || !value.trim()) {
+            return ''
+        }
+
+        return value
+            .replace(/[-_]+/g, ' ')
+            .trim()
+            .replace(/\s+/g, ' ')
             .toLowerCase()
-            .split(' ')
-            .map((s) => s.charAt(0).toUpperCase() + s.substring(1))
-            .join(' ')
+            .replace(/(^|\s)\p{L}/gu, (match) => match.toUpperCase())
     }
 
     /** --------------------------------------------

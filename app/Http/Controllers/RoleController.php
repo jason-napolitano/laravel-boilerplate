@@ -16,7 +16,14 @@ namespace App\Http\Controllers {
         #[Authorize('manage_roles', Role::class)]
         public function index(): Response
         {
-            $permissions = Permission::whereNot('name', '*')->whereNot('name', 'view_dashboard')->get();
+            $permissions = Permission::whereNot('name', '*')
+                ->whereNot('name', 'view_dashboard')
+                ->whereNot('name', 'restore')
+                ->whereNot('name', 'update')
+                ->whereNot('name', 'create')
+                ->whereNot('name', 'delete')
+                ->whereNot('name', 'read')
+                ->get();
             $roles = Role::with('permissions')->whereNot('name', 'admin')->get();
 
             return inertia('roles/index', compact('permissions', 'roles'));
