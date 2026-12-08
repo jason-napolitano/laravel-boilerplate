@@ -16,14 +16,9 @@ namespace App\Http\Controllers {
         #[Authorize('manage_roles', Role::class)]
         public function index(): Response
         {
-            $permissions = Permission::whereNot('name', '*')
-                ->whereNot('name', 'view_dashboard')
-                ->whereNot('name', 'restore')
-                ->whereNot('name', 'update')
-                ->whereNot('name', 'create')
-                ->whereNot('name', 'delete')
-                ->whereNot('name', 'read')
-                ->get();
+            $exclude = ['view_dashboard', 'restore', 'update', 'create', 'delete', 'delete', 'read', '*'];
+
+            $permissions = Permission::whereNotIn('name', $exclude)->get();
             $roles = Role::with('permissions')->whereNot('name', 'admin')->get();
 
             return inertia('roles/index', compact('permissions', 'roles'));
@@ -33,7 +28,7 @@ namespace App\Http\Controllers {
         {
             $role = BaseRole::create($request->validated());
             $role->givePermissionTo(
-                Role::findByName(env('APP_DEFAULT_ROLE'))->getPermissionNames()
+                Role::findByName(config('auth.defaults.default_role'))->getPermissionNames()
             );
 
             return back();

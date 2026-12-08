@@ -22,7 +22,7 @@ namespace App\Http\Controllers\Auth {
             abort_if(!$this->settings->enable_registration, 403);
 
             $user = User::create($request->validated());
-            $user->assignRole(env('APP_DEFAULT_ROLE'));
+            $user->assignRole(config('auth.defaults.default_role'));
 
             return to_route('login');
         }
