@@ -14,11 +14,23 @@ return [
     | as required, but they're a perfect start for most applications.
     |
     */
-    'defaults' => [
+    'defaults'         => [
         'guard'              => env('AUTH_GUARD', 'web'),
         'passwords'          => env('AUTH_PASSWORD_BROKER', 'users'),
         'default_role'       => env('AUTH_DEFAULT_ROLE', 'member'),
         'default_admin_role' => env('AUTH_DEFAULT_ADMIN_ROLE', 'admin'),
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    |
+    |--------------------------------------------------------------------------
+    */
+    'settings'         => [
+        'enable_otp'            => env('AUTH_ENABLE_OTP_SUPPORT', false),
+        'enable_passkeys'       => env('AUTH_ENABLE_PASSKEYS', false),
+        'enable_registration'   => env('AUTH_ENABLE_REGISTRATION', true),
+        'enable_reset_password' => env('AUTH_ENABLE_RESET_PASSWORD', false),
     ],
 
     /*
@@ -37,7 +49,7 @@ return [
     | Supported: "session"
     |
     */
-    'guards' => [
+    'guards'           => [
         'web' => [
             'driver'   => 'session',
             'provider' => 'users',
@@ -60,7 +72,7 @@ return [
     | Supported: "database", "eloquent"
     |
     */
-    'providers' => [
+    'providers'        => [
         'users' => [
             'driver' => 'eloquent',
             'model'  => env('AUTH_MODEL', User::class),
@@ -90,7 +102,7 @@ return [
     | quickly generating a very large amount of password reset tokens.
     |
     */
-    'passwords' => [
+    'passwords'        => [
         'users' => [
             'provider' => 'users',
             'table'    => env('AUTH_PASSWORD_RESET_TOKEN_TABLE', 'password_reset_tokens'),

@@ -2,22 +2,22 @@
 
 namespace Database\Seeders {
 
-    use Illuminate\Database\Seeder;
     use App\Models\Setting;
+    use Illuminate\Database\Seeder;
 
     class SettingsSeeder extends Seeder
     {
         public function run(): void
         {
             Setting::create([
-                'title'                 => env('APP_NAME'),
-                'description'           => env('APP_DESCRIPTION'),
-                'version'               => env('APP_VERSION'),
-                'items_per_page'        => env('APP_DEFAULT_PAGINATION'),
-                'enable_passkeys'       => env('APP_ENABLE_PASSKEYS'),
-                'enable_reset_password' => env('APP_ENABLE_RESET_PASSWORD'),
-                'enable_otp_support'    => env('APP_ENABLE_OTP_SUPPORT'),
-                'enable_registration'   => env('APP_ENABLE_REGISTRATION'),
+                'title'                 => config('app.name'),
+                'description'           => config('app.description'),
+                'version'               => config('app.version'),
+                'items_per_page'        => config('app.default_pagination'),
+                'enable_passkeys'       => config('auth.settings.enable_passkeys'),
+                'enable_reset_password' => config('auth.settings.enable_reset_password'),
+                'enable_otp_support'    => config('auth.settings.enable_otp'),
+                'enable_registration'   => config('auth.settings.enable_registration'),
             ]);
         }
     }
