@@ -42,6 +42,11 @@ namespace App\Policies {
             return $user->is($model) && $user->can('update_role');
         }
 
+        public function updatePermission(User $user, User $model): bool
+        {
+            return $user->is($model) && $user->can('update_permission');
+        }
+
         public function delete(User $user, User $model): bool
         {
             return $user->is($model) && $user->can('delete_user');

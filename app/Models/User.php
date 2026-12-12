@@ -14,6 +14,7 @@ namespace App\Models {
     use Illuminate\Notifications\Notifiable;
     use Illuminate\Database\Eloquent\Model;
     use Spatie\Permission\Traits\HasRoles;
+    use App\Models\Traits\HasPermissions;
     use App\Policies\UserPolicy;
 
     /**
@@ -26,6 +27,7 @@ namespace App\Models {
         use PasskeyAuthenticatable;
         use Traits\ManagesImages;
         use Traits\FormatsDates;
+        use HasPermissions;
         use Notifiable;
         use HasFactory;
         use HasRoles;

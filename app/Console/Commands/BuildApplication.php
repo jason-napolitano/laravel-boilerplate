@@ -49,7 +49,7 @@ namespace App\Console\Commands {
                 $process = new Process(['npm', 'run', 'build'], base_path());
 
                 $process->setTimeout(null);
-                $process->run(fn($type, $buffer) => $this->output->write($buffer));
+                $process->run(fn ($type, $buffer) => $this->output->write($buffer));
 
                 if (!$process->isSuccessful()) {
                     $this->components->error('Production asset build failed.');

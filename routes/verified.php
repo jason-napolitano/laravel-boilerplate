@@ -28,6 +28,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
             Route::patch('{user}/role', [Controllers\UserController::class, 'updateRole'])
                 ->name('users.role.update');
+
+            Route::patch('{user}/permission', [Controllers\UserController::class, 'updatePermission'])
+                ->name('users.permission.update');
         });
 
         // ------------------------------------------------------------------------

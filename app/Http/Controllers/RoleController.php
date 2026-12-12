@@ -16,7 +16,7 @@ namespace App\Http\Controllers {
         #[Authorize('manage_roles', Role::class)]
         public function index(): Response
         {
-            $exclude = ['view_dashboard', 'restore', 'update', 'create', 'delete', 'delete', 'read', '*'];
+            $exclude = ['view_dashboard', 'restore', 'update', 'create', 'delete', 'read', '*'];
 
             $permissions = Permission::whereNotIn('name', $exclude)->get();
             $roles = Role::with('permissions')->whereNot('name', 'admin')->get();

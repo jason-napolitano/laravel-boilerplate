@@ -6,10 +6,10 @@
 
         <el-tabs type="border-card" v-model="byQueryParam">
             <el-tab-pane label="Active Users">
-                <user-table :users="props.users" />
+                <user-table :users="props.users" :roles="props.roles" :permissions="props.permissions" />
             </el-tab-pane>
             <el-tab-pane label="Banned Users" v-if="can('manage_banned_users')" name="banned">
-                <user-table :users="props.bannedUsers" />
+                <user-table :users="props.bannedUsers" :show-roles="false" :show-permissions="false" />
             </el-tab-pane>
         </el-tabs>
     </dashboard-layout>
@@ -19,13 +19,14 @@
 // --------------------------------------------------------
 // imports
 import CreateUserForm from '@/components/forms/users/create.vue'
+import { PaginatedUsers, Permission, Role } from '@/types'
 import UserTable from '@/components/tables/users.vue'
-import { PaginatedUsers, Role } from '@/types'
 
 // --------------------------------------------------------
 // component props
 const props = defineProps<{
     bannedUsers: PaginatedUsers
+    permissions: Permission[]
     users: PaginatedUsers
     roles: Role[]
 }>()

@@ -1,7 +1,7 @@
 <template>
     <dashboard-layout :title="`${props.model['name']} Category`">
         <template #headingRight v-if="can('delete', props.model)">
-            <el-button type="danger">Delete Category</el-button>
+            <el-button type="danger" @click="deleteCategory(props.model)">Delete Category</el-button>
         </template>
         <div class="space-y-4">
             <el-tabs>
@@ -68,7 +68,7 @@ const { can } = useAuth()
 // --------------------------------------------------------
 // composables
 const deleteCategory = (category: Category) => {
-    alert(`${category.name} has been deleted`)
+    alert(`${category.name} category has been deleted`)
 }
 </script>
 

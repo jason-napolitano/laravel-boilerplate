@@ -2,12 +2,11 @@
 
 namespace App\Policies {
 
-    use App\Policies\Traits\ChecksIfAllowed;
     use App\Models;
 
     class CategoryPolicy
     {
-        use ChecksIfAllowed;
+        use Traits\ChecksIfAllowed;
 
         public function view(Models\User $user, Models\Category $category): bool
         {
@@ -22,6 +21,11 @@ namespace App\Policies {
         public function delete(Models\User $user, Models\Category $category): bool
         {
             return $this->allows($user, 'delete', $category);
+        }
+
+        public function restore(Models\User $user, Models\Category $category): bool
+        {
+            return $this->allows($user, 'restore', $category);
         }
     }
 }

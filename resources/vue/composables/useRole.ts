@@ -1,11 +1,11 @@
-import { Permission, Role } from '@/types'
+import { Permission, Role, User } from '@/types'
 import { router } from '@inertiajs/vue3'
 
 export function useRole() {
     /** --------------------------------------------
      * Check if a role has a permission
      */
-    const roleMatch = (role: Role, permission: Permission): boolean => {
+    const roleHasPermissions = (role: Role, permission: Permission): boolean => {
         let data = []
         role.permissions.forEach((permission: Permission) => {
             data.push(permission['name'])
@@ -20,9 +20,7 @@ export function useRole() {
     const addPermissionToRole = (role: Role, permission: Permission): void => {
         router.post(
             route('roles.add-permission', role),
-            {
-                permission: permission,
-            },
+            { permission: permission },
             {
                 onSuccess: () => {
                     ElNotification.success({
@@ -54,5 +52,24 @@ export function useRole() {
         })
     }
 
-    return { roleMatch, addPermissionToRole, deleteRole }
+    /** --------------------------------------------
+     * Assign a role to a user
+     */
+    const assignRoleToUser = (user: User, role: Role) => {
+        router.patch(
+            route('users.role.update', user),
+            { role },
+            {
+                onSuccess: () => {
+                    ElNotification.success({
+                        message: 'Role successfully updated',
+                        position: 'bottom-right',
+                        showClose: false,
+                    })
+                },
+            },
+        )
+    }
+
+    return { roleHasPermissions, addPermissionToRole, assignRoleToUser, deleteRole }
 }

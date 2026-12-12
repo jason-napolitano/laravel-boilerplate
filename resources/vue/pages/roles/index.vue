@@ -30,9 +30,12 @@
                             :key="permission.id"
                         >
                             <template #default>
-                                <span class="flex items-center justify-between" :class="{ 'text-blue-400': roleMatch(scope.row, permission) }">
+                                <span
+                                    class="flex items-center justify-between"
+                                    :class="{ 'text-blue-400': roleHasPermissions(scope.row, permission) }"
+                                >
                                     <span>{{ toTitleCase(permission.name) }}</span>
-                                    <span v-if="roleMatch(scope.row, permission)">&check;</span>
+                                    <span v-if="roleHasPermissions(scope.row, permission)">&check;</span>
                                 </span>
                             </template>
                         </el-option>
@@ -76,7 +79,7 @@ const { ucFirst, toTitleCase } = useString()
 
 // --------------------------------------------------------
 // role management
-const { roleMatch, addPermissionToRole, deleteRole } = useRole()
+const { roleHasPermissions, addPermissionToRole, deleteRole } = useRole()
 
 // --------------------------------------------------------
 // env support

@@ -65,6 +65,13 @@ export function useAuth() {
     }
 
     /** --------------------------------------------
+     * check a users' role
+     */
+    function hasPermission(user: User, permission: string): boolean {
+        return user.permissions[0]['name'] === permission
+    }
+
+    /** --------------------------------------------
      * Reset Password action
      */
     function resetPassword(form) {
@@ -146,5 +153,18 @@ export function useAuth() {
         })
     }
 
-    return { can, logout, isCurrentUser, loggedIn, currentUserCan, hasRole, login, resetPassword, forgotPassword, register, cannot }
+    return {
+        currentUserCan,
+        forgotPassword,
+        isCurrentUser,
+        hasPermission,
+        resetPassword,
+        loggedIn,
+        register,
+        hasRole,
+        logout,
+        cannot,
+        login,
+        can,
+    }
 }

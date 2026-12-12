@@ -3,15 +3,16 @@ import { router } from '@inertiajs/vue3'
 
 export function usePermission() {
     /** --------------------------------------------
-     * Check is a user has a permission
+     * Check if a user has a permission
      */
-    const permissionMatch = (user: User, permission: Permission): boolean => {
+    const permissionMatch = (user: User, name: string): boolean => {
         let data = []
+
         user.permissions.forEach((permission: Permission) => {
             data.push(permission['name'])
         })
 
-        return !data.includes(permission['name'])
+        return data.includes(name)
     }
 
     /** --------------------------------------------
@@ -35,5 +36,24 @@ export function usePermission() {
         )
     }
 
-    return { updatePermission, permissionMatch }
+    /** --------------------------------------------
+     * Assign a role to a user
+     */
+    const assignPermissionToUser = (user: User, permission: Permission) => {
+        router.patch(
+            route('users.permission.update', user),
+            { permission },
+            {
+                onSuccess: () => {
+                    ElNotification.success({
+                        message: 'Permission successfully updated',
+                        position: 'bottom-right',
+                        showClose: false,
+                    })
+                },
+            },
+        )
+    }
+
+    return { updatePermission, permissionMatch, assignPermissionToUser }
 }

@@ -2,8 +2,6 @@
 
 namespace App\Http\Middleware {
 
-    use App\Http\Resources\UserResource;
-    use Illuminate\Contracts\Auth\Authenticatable;
     use Illuminate\Database\Eloquent\Model;
     use App\Services\SettingsService;
     use Illuminate\Http\Request;
@@ -15,11 +13,11 @@ namespace App\Http\Middleware {
         {
             return [
                 'auth'     => [
-                    'model_permissions' => fn() => $this->modelPermissions($request),
-                    'permissions'       => fn() => $this->userPermissions($request),
-                    'user'              => fn() => $this->currentUser($request),
+                    'permissions'       => fn () => $request->user() ? $request->user()->getAllPermissions() : [],
+                    'model_permissions' => fn () => $this->modelPermissions($request),
+                    'user'              => fn () => $this->currentUser($request),
                 ],
-                'settings' => fn() => app(SettingsService::class),
+                'settings' => fn () => app(SettingsService::class),
             ];
         }
 
@@ -33,7 +31,7 @@ namespace App\Http\Middleware {
 
             // find the first route-bound eloquent model.
             $model = collect($request->route()?->parameters() ?? [])->first(
-                fn($parameter) => $parameter instanceof Model
+                fn ($parameter) => $parameter instanceof Model
             );
 
             if (!$model) {
@@ -55,14 +53,6 @@ namespace App\Http\Middleware {
                 'id'          => $model->getKey(),
                 'permissions' => $permissions,
             ];
-        }
-
-        private function userPermissions($request): array
-        {
-            return $request->user() ? [
-                ...$request->user()->getPermissionsViaRoles(),
-                ...$request->user()->getPermissionNames()
-            ] : [];
         }
 
         private function currentUser($request)

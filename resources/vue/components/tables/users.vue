@@ -13,16 +13,24 @@
                         <email-link :text="scope.row.email" :email="scope.row.email" />
                     </template>
                 </el-table-column>
-                <el-table-column label="Role" v-if="props.showRole">
+                <el-table-column prop="created_at" label="Created At" />
+            </el-table-column>
+            <el-table-column v-if="props.showPermissions || props.showRoles">
+                <template #header>
+                    <div class="text-center">Authorization</div>
+                </template>
+
+                <el-table-column label="Role" v-if="props.showRoles">
                     <template #default="scope">
-                        {{ ucFirst(scope.row.roles[0]['name']) }}
+                        <update-role :roles="props.roles" :user="scope.row" />
                     </template>
                 </el-table-column>
-            </el-table-column>
 
-            <el-table-column label="Chronology">
-                <el-table-column prop="created_at" label="Created At" />
-                <el-table-column prop="updated_at" label="Updated At" />
+                <el-table-column label="Permissions" v-if="props.showPermissions">
+                    <template #default="scope">
+                        <update-permission :permissions="props.permissions" :user="scope.row" />
+                    </template>
+                </el-table-column>
             </el-table-column>
 
             <el-table-column v-if="can('delete_user') || can('ban_user')">
@@ -63,21 +71,29 @@
 <script setup lang="ts">
 // --------------------------------------------------------
 // imports
+import UpdatePermission from '@/components/forms/users/update-permission.vue'
+import UpdateRole from '@/components/forms/users/update-role.vue'
+import { PaginatedUsers, Role, Permission } from '@/types'
 import EmailLink from '@/components/links/email-link.vue'
 import PageLink from '@/components/links/page-link.vue'
 import Pagination from '@/components/pagination.vue'
 import { Ban, Trash2 } from 'lucide-vue-next'
-import { PaginatedUsers } from '@/types'
 
 // --------------------------------------------------------
 // component props
 const props = withDefaults(
     defineProps<{
+        showPermissions?: boolean
+        permissions?: Permission[]
         users: PaginatedUsers
-        showRole?: boolean
+        showRoles?: boolean
+        roles?: Role[]
     }>(),
     {
-        showRole: true,
+        showPermissions: true,
+        permissions: null,
+        showRoles: true,
+        roles: null,
     },
 )
 

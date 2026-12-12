@@ -21,11 +21,18 @@ namespace App\Http\Controllers {
         #[Authorize('viewAny', Models\User::class)]
         public function index(): Response
         {
-            $bannedUsers = Models\User::with('roles')->isBanned()->paginate($this->settings->items_per_page);
-            $users = Models\User::with('roles')->isNotBanned()->paginate($this->settings->items_per_page);
-            $roles = Models\Role::whereNot('name', 'admin')->get();
+            $exclude = ['create', 'restore', 'read', 'update', 'delete', '*', 'view_dashboard'];
 
-            return inertia('users/index', compact('users', 'bannedUsers', 'roles'));
+            $bannedUsers = Models\User::with('roles')->isBanned()->paginate($this->settings->items_per_page);
+            $users = Models\User::with(['roles', 'permissions', 'roles.permissions',])
+                ->isNotBanned()
+                ->paginate($this->settings->items_per_page)
+                ->through(fn ($user) => $user->setRelation('permissions', $user->getAllPermissions()));
+
+            $permissions = Models\Permission::whereNotIn('name', $exclude)->get();
+            $roles = Models\Role::all();
+
+            return inertia('users/index', compact('users', 'bannedUsers', 'roles', 'permissions'));
         }
 
         #[Authorize('view', 'user')]
@@ -59,7 +66,7 @@ namespace App\Http\Controllers {
         {
             if ($user->is(user())) {
                 $this->logoutAction(
-                    static fn() => $user->delete()
+                    static fn () => $user->delete()
                 );
                 return to_route('login');
             }
@@ -101,7 +108,20 @@ namespace App\Http\Controllers {
         {
             Gate::authorize('updateRole', $user);
 
-            $user->syncRoles($request['role']['name']);
+            $user->syncRoles($request['role']['id']);
+
+            return back();
+        }
+
+        public function updatePermission(Request $request, Models\User $user): Http\RedirectResponse
+        {
+            Gate::authorize('updatePermission', $user);
+
+            if ($user->hasDirectPermission($request['permission']['id'])) {
+                $user->revokePermissionTo($request['permission']['id']);
+            } else {
+                $user->givePermissionTo($request['permission']['id']);
+            }
 
             return back();
         }
