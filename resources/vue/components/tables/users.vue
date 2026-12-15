@@ -2,17 +2,13 @@
     <div class="flex flex-col gap-4">
         <el-table :data="props.users['data']">
             <el-table-column label="Basic Information">
-                <el-table-column prop="name" label="Name" />
-                <el-table-column label="Username">
+                <el-table-column label="Name">
                     <template #default="scope">
-                        <page-link href="users.show" :text="scope.row.username" :data="scope.row" />
+                        <page-link href="users.show" :text="scope.row['name']" :data="scope.row" />
                     </template>
                 </el-table-column>
-                <el-table-column label="Email Address">
-                    <template #default="scope">
-                        <email-link :text="scope.row.email" :email="scope.row.email" />
-                    </template>
-                </el-table-column>
+                <el-table-column label="Username" prop="username" />
+                <el-table-column label="Email Address" prop="email" />
                 <el-table-column prop="created_at" label="Created At" />
             </el-table-column>
             <el-table-column v-if="props.showPermissions || props.showRoles">
@@ -103,7 +99,8 @@ const { ucFirst } = useString()
 
 // --------------------------------------------------------
 // auth check
-const { can, hasRole } = useAuth()
+const { hasRole } = useRole()
+const { can } = useAuth()
 
 // --------------------------------------------------------
 // user actions

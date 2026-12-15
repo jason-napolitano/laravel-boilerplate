@@ -1,11 +1,13 @@
-import { SharedData, User } from '@/types'
+import { Permission, SharedData, User } from '@/types'
 import { router } from '@inertiajs/vue3'
 
 export function useAuth() {
     // ---------------------------------------------
-    // auth object
+    // page data
     const page = usePage<SharedData>()
 
+    // ---------------------------------------------
+    // auth object
     const auth = computed(() => page.props.auth)
 
     // ---------------------------------------------
@@ -23,8 +25,8 @@ export function useAuth() {
     /** --------------------------------------------
      * Can a user perform a certain action (or actions)?
      */
-    function can(permissions: string | string[], model?: { id: number | string }): boolean {
-        const globalPermissions = auth.value.permissions.map((permission) => permission.name)
+    function check(permissions: string | string[], model?: { id: number | string }): boolean {
+        const globalPermissions = auth.value.permissions.map((permission: Permission) => permission.name)
 
         const modelPermissions = (model && auth.value.model_permissions?.id === model.id ? auth.value.model_permissions.permissions : []).map(
             (permission) => permission.name,
@@ -42,33 +44,19 @@ export function useAuth() {
     }
 
     /** --------------------------------------------
-     * Return the opposite of `can()`
-     */
-    function cannot(permissions: string[] | string, model?: { id: number | string }): boolean {
-        return !can(permissions, model)
-    }
-
-    /** --------------------------------------------
      * Is `user` the same user being passed through the
      * request pipeline, and can they perform a certain
      * action (or actions)?
      */
-    function currentUserCan(user: User, permissions: string[] | string): boolean {
-        return (can(permissions) && isCurrentUser(user)) || can('*')
+    function can(permissions: string[] | string, user: User = null, model?: { id: number | string }): boolean {
+        return user ? check(permissions, model) && isCurrentUser(user) : check(permissions, model)
     }
 
     /** --------------------------------------------
-     * check a users' role
+     * Return the opposite of `can()`
      */
-    function hasRole(user: User, role: string): boolean {
-        return user.roles[0]['name'] === role
-    }
-
-    /** --------------------------------------------
-     * check a users' role
-     */
-    function hasPermission(user: User, permission: string): boolean {
-        return user.permissions[0]['name'] === permission
+    function cannot(permissions: string[] | string, user: User = null, model?: { id: number | string }): boolean {
+        return !can(permissions, user, model)
     }
 
     /** --------------------------------------------
@@ -154,14 +142,11 @@ export function useAuth() {
     }
 
     return {
-        currentUserCan,
         forgotPassword,
         isCurrentUser,
-        hasPermission,
         resetPassword,
         loggedIn,
         register,
-        hasRole,
         logout,
         cannot,
         login,

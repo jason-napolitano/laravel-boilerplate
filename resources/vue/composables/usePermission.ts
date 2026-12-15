@@ -5,7 +5,7 @@ export function usePermission() {
     /** --------------------------------------------
      * Check if a user has a permission
      */
-    const permissionMatch = (user: User, name: string): boolean => {
+    const hasPermission = (user: User, name: string): boolean => {
         let data = []
 
         user.permissions.forEach((permission: Permission) => {
@@ -55,5 +55,5 @@ export function usePermission() {
         )
     }
 
-    return { updatePermission, permissionMatch, assignPermissionToUser }
+    return { updatePermission, hasPermission, assignPermissionToUser }
 }

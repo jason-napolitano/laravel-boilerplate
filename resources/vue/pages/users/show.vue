@@ -6,7 +6,7 @@
         <div class="flex gap-4">
             <aside class="w-1/4 md:w-1/5">
                 <user-image
-                    :can-update="currentUserCan(props.user, 'update_profile_image')"
+                    :can-update="can('update_profile_image', props.user)"
                     :can-delete="can('delete_profile_image')"
                     image-class="h-full w-full object-cover"
                     delete-route="users.image.destroy"
@@ -42,21 +42,18 @@
                             <div v-text="props.user['biography']" class="text-justify text-stone-400" />
                         </div>
                     </el-tab-pane>
-                    <el-tab-pane label="Update Profile" v-if="currentUserCan(props.user, 'update_profile')" name="update">
+                    <el-tab-pane label="Update Profile" v-if="can('update_profile', props.user)" name="update">
                         <edit-form :user="props.user" />
                     </el-tab-pane>
-                    <el-tab-pane label="Update Security" v-if="currentUserCan(props.user, 'update_security')" name="security">
+                    <el-tab-pane label="Update Security" v-if="can('update_security', props.user)" name="security">
                         <el-tabs tab-position="left">
-                            <el-tab-pane label="Password" v-if="currentUserCan(props.user, 'update_password')">
+                            <el-tab-pane label="Password" v-if="can('update_password', props.user)">
                                 <!-- div class="flex justify-end">
                                     <el-button @click="forgotPassword(props.user['email'])">Send Reset Password Email</el-button>
                                 </div -->
                                 <password-form :user="props.user" />
                             </el-tab-pane>
-                            <el-tab-pane
-                                v-if="currentUserCan(props.user, 'manage_passkeys') && $page.props.settings['enable_passkeys']"
-                                label="Passkeys"
-                            >
+                            <el-tab-pane v-if="can('manage_passkeys', props.user) && $page.props.settings['enable_passkeys']" label="Passkeys">
                                 <div class="flex flex-col gap-2">
                                     <el-alert> Use the form below to manage your passkey details. </el-alert>
                                     <div class="flex justify-end">
@@ -94,7 +91,7 @@ const props = defineProps<{
 
 // --------------------------------------------------------
 // auth checks
-const { logout, currentUserCan, isCurrentUser, can, forgotPassword } = useAuth()
+const { logout, isCurrentUser, can, forgotPassword } = useAuth()
 
 // --------------------------------------------------------
 // string manipulation

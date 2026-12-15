@@ -8,9 +8,9 @@
             :key="permission.id"
         >
             <template #default>
-                <span class="flex items-center justify-between" :class="{ 'text-blue-400': permissionMatch(props.user, permissionName(permission)) }">
+                <span class="flex items-center justify-between" :class="{ 'text-blue-400': hasPermission(props.user, permissionName(permission)) }">
                     <span>{{ toTitleCase(permission.name) }}</span>
-                    <span v-if="permissionMatch(props.user, permissionName(permission))">&check;</span>
+                    <span v-if="hasPermission(props.user, permissionName(permission))">&check;</span>
                 </span>
             </template>
         </el-option>
@@ -36,7 +36,7 @@ const { toTitleCase, replace } = useString()
 
 // --------------------------------------------------------
 // update action
-const { assignPermissionToUser, permissionMatch } = usePermission()
+const { assignPermissionToUser, hasPermission } = usePermission()
 
 const permissionName = (permission: Permission) =>
     computed(() => {

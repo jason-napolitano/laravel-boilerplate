@@ -22,9 +22,9 @@ namespace App\Http\Controllers {
                 'granted'    => ['required', 'boolean'],
             ]);
 
+            /** @var Model $modelClass */
             $modelClass = config("model-permissions.models.{$validated['model_type']}");
 
-            /** @var Model $model */
             $model = $modelClass::query()->findOrFail($validated['model_id']);
 
             if ($validated['granted']) {

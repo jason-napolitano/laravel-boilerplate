@@ -24,10 +24,6 @@ const props = defineProps<{
 }>()
 
 // --------------------------------------------------------
-// auth check
-const { hasRole } = useAuth()
-
-// --------------------------------------------------------
 // string manipulation
 const { toTitleCase, ucFirst } = useString()
 

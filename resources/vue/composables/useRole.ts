@@ -3,6 +3,13 @@ import { router } from '@inertiajs/vue3'
 
 export function useRole() {
     /** --------------------------------------------
+     * check a users' role
+     */
+    function hasRole(user: User, role: string): boolean {
+        return user.roles[0]['name'] === role
+    }
+
+    /** --------------------------------------------
      * Check if a role has a permission
      */
     const roleHasPermissions = (role: Role, permission: Permission): boolean => {
@@ -71,5 +78,5 @@ export function useRole() {
         )
     }
 
-    return { roleHasPermissions, addPermissionToRole, assignRoleToUser, deleteRole }
+    return { roleHasPermissions, addPermissionToRole, assignRoleToUser, deleteRole, hasRole }
 }
