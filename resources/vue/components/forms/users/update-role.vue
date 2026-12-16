@@ -2,7 +2,7 @@
     <el-select filterable collapse-tags :placeholder="ucFirst(props.user.roles[0]['name'])">
         <el-option
             @click="assignRoleToUser(props.user, role)"
-            :label="toTitleCase(role.name)"
+            :label="role.name"
             v-for="role in props.roles"
             :value="role.id"
             :key="role.id"
@@ -25,7 +25,7 @@ const props = defineProps<{
 
 // --------------------------------------------------------
 // string manipulation
-const { toTitleCase, ucFirst } = useString()
+const { ucFirst } = useString()
 
 // --------------------------------------------------------
 // update action

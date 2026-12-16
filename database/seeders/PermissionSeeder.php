@@ -39,30 +39,21 @@ namespace Database\Seeders {
             // users
             Permission::create(['name' => 'manage_banned_users']);
             Permission::create(['name' => 'manage_users']);
-            Permission::create(['name' => 'manage_user']);
             Permission::create(['name' => 'create_user']);
-            Permission::create(['name' => 'update_user']);
             Permission::create(['name' => 'delete_user']);
             Permission::create(['name' => 'unban_user']);
-            Permission::create(['name' => 'view_user']);
             Permission::create(['name' => 'ban_user']);
 
             // --------------------------------------------
             // roles
             Permission::create(['name' => 'manage_roles']);
-            Permission::create(['name' => 'manage_role']);
             Permission::create(['name' => 'create_role']);
-            Permission::create(['name' => 'update_role']);
-            Permission::create(['name' => 'delete_role']);
 
             // --------------------------------------------
             // permissions
             Permission::create(['name' => 'add_permission_to_role']);
             Permission::create(['name' => 'manage_permissions']);
-            Permission::create(['name' => 'manage_permission']);
             Permission::create(['name' => 'create_permission']);
-            Permission::create(['name' => 'update_permission']);
-            Permission::create(['name' => 'delete_permission']);
 
             // --------------------------------------------
             // passkeys

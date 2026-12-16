@@ -2,14 +2,14 @@
     <el-select multiple filterable collapse-tags :disabled="props.user.roles[0]['name'] === 'admin'">
         <el-option
             @click="assignPermissionToUser(props.user, permission)"
-            :label="toTitleCase(permission.name)"
+            :label="permission.name"
             v-for="permission in props.permissions"
             :value="permission.id"
             :key="permission.id"
         >
             <template #default>
                 <span class="flex items-center justify-between" :class="{ 'text-blue-400': hasPermission(props.user, permissionName(permission)) }">
-                    <span>{{ toTitleCase(permission.name) }}</span>
+                    <span>{{ permission.name }}</span>
                     <span v-if="hasPermission(props.user, permissionName(permission))">&check;</span>
                 </span>
             </template>

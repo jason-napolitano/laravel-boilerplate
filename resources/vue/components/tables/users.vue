@@ -94,10 +94,6 @@ const props = withDefaults(
 )
 
 // --------------------------------------------------------
-// string composable
-const { ucFirst } = useString()
-
-// --------------------------------------------------------
 // auth check
 const { hasRole } = useRole()
 const { can } = useAuth()

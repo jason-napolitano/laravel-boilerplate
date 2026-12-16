@@ -23,9 +23,9 @@
                 <template #default="scope">
                     <el-select multiple filterable collapse-tags placeholder="Select">
                         <el-option
-                            :label="toTitleCase(permission.name)"
                             @click="addPermissionToRole(scope.row, permission)"
                             v-for="permission in props.permissions"
+                            :label="toTitleCase(permission.name)"
                             :value="permission.id"
                             :key="permission.id"
                         >

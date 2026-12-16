@@ -36,7 +36,7 @@
 
             <el-form-item label="Role">
                 <el-select v-model="form.role_id">
-                    <el-option v-for="role in props.roles" :key="role['id']" :value="role['id']" :label="roleName(role)" />
+                    <el-option v-for="role in props.roles" :key="role['id']" :value="role['id']" :label="role['name']" />
                 </el-select>
             </el-form-item>
 
@@ -59,12 +59,6 @@ import { Role } from '@/types'
 const props = defineProps<{
     roles: Role[]
 }>()
-
-// --------------------------------------------------------
-// role name
-const { ucFirst } = useString()
-
-const roleName = (role: Role) => computed(() => ucFirst(role['name']))
 
 // --------------------------------------------------------
 // dialog window
