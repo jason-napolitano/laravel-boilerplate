@@ -2,8 +2,8 @@
 
 namespace App\Http\Middleware {
 
+    use App\Models\Setting;
     use Illuminate\Database\Eloquent\Model;
-    use App\Services\SettingsService;
     use Illuminate\Http\Request;
     use Inertia\Middleware;
 
@@ -17,7 +17,7 @@ namespace App\Http\Middleware {
                     'model_permissions' => fn () => $this->modelPermissions($request),
                     'user'              => fn () => $this->currentUser($request),
                 ],
-                'settings' => fn () => app(SettingsService::class),
+                'settings' => fn () => Setting::first(),
             ];
         }
 

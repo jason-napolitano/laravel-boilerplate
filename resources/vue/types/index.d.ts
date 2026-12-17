@@ -103,6 +103,8 @@ export interface User extends DatabaseRecord {
     is_banned: boolean
     biography?: string
     permissions: Permission[]
+    last_login_ip: string | null
+    last_login_at: string | null
     email_verified_at: string | null
 }
 

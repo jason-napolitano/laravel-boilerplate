@@ -1,5 +1,5 @@
 <template>
-    <el-form @submit.prevent="updateSettings">
+    <el-form @submit.prevent="updateSettings(form)">
         <h1 class="mb-4 border-b border-stone-200 pb-2 text-lg dark:border-stone-600">Authentication Settings</h1>
         <el-row>
             <el-col :span="6">
@@ -36,19 +36,19 @@
         <el-row>
             <el-col :span="8">
                 <el-form-item label="Application Title" :error="form.errors.title">
-                    <el-input v-model="form.title" :placeholder="props.settings.title" :disabled="cannot('update_app_title')" />
+                    <el-input v-model="form.title" :placeholder="settings.title" :disabled="cannot('update_app_title')" />
                 </el-form-item>
             </el-col>
             <el-col :span="8">
                 <el-form-item label="Application Version" :error="form.errors.version">
-                    <el-input v-model="form.version" :placeholder="props.settings.version" :disabled="cannot('update_app_version')" />
+                    <el-input v-model="form.version" :placeholder="settings.version" :disabled="cannot('update_app_version')" />
                 </el-form-item>
             </el-col>
 
             <el-col :span="8">
                 <el-form-item label="Items Per Page">
                     <el-select v-model="form.items_per_page" :disabled="cannot('update_items_per_page')">
-                        <el-option v-for="option in itemsOptions" :value="option" :label="option" />
+                        <el-option v-for="option in itemOptions" :value="option" :label="option" />
                     </el-select>
                 </el-form-item>
             </el-col>
@@ -57,7 +57,7 @@
         <el-form-item label="Application Description" :error="form.errors.description">
             <el-input
                 :disabled="cannot('update_app_description')"
-                :placeholder="props.settings.description"
+                :placeholder="settings.description"
                 v-model="form.description"
                 type="textarea"
                 resize="none"
@@ -75,14 +75,8 @@
 
 <script setup lang="ts">
 // --------------------------------------------------------
-// imports
-import { Settings } from '@/types'
-
-// --------------------------------------------------------
-// component props
-const props = defineProps<{
-    settings: Settings
-}>()
+// form action / settings data
+const { updateSettings, settings } = useSettings()
 
 // --------------------------------------------------------
 // auth check
@@ -90,7 +84,7 @@ const { cannot } = useAuth()
 
 // --------------------------------------------------------
 // form options
-const itemsOptions = [5, 10, 15, 20, 25, 50]
+const itemOptions = [5, 10, 15, 20, 25, 50]
 
 const dropdownOptions = [
     { label: 'Enabled', value: true },
@@ -100,29 +94,13 @@ const dropdownOptions = [
 // --------------------------------------------------------
 // form data
 const form = useForm({
-    title: props.settings.title,
-    version: props.settings.version,
-    description: props.settings.description,
-    items_per_page: props.settings.items_per_page,
-    enable_passkeys: props.settings.enable_passkeys,
-    enable_otp_support: props.settings.enable_otp_support,
-    enable_registration: props.settings.enable_registration,
-    enable_reset_password: props.settings.enable_reset_password,
+    enable_reset_password: settings.value.enable_reset_password,
+    enable_registration: settings.value.enable_registration,
+    enable_otp_support: settings.value.enable_otp_support,
+    enable_passkeys: settings.value.enable_passkeys,
+    items_per_page: settings.value.items_per_page,
+    description: settings.value.description,
+    version: settings.value.version,
+    title: settings.value.title,
 })
-
-// --------------------------------------------------------
-// form action
-const updateSettings = () => {
-    form.patch(route('settings.update'), {
-        preserveState: false,
-        onSuccess: () => {
-            ElNotification.success({
-                message: 'Settings successfully updated',
-                position: 'bottom-right',
-                showClose: false,
-            })
-            form.reset()
-        },
-    })
-}
 </script>

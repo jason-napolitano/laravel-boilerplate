@@ -1,12 +1,23 @@
 <template>
     <el-select filterable collapse-tags :placeholder="ucFirst(props.user.roles[0]['name'])">
         <el-option
+            :disabled="ucFirst(props.user.roles[0]['name']) === ucFirst(role['name'])"
             @click="assignRoleToUser(props.user, role)"
-            :label="role.name"
             v-for="role in props.roles"
+            :label="role.name"
             :value="role.id"
             :key="role.id"
-        />
+        >
+            <template #default>
+                <div
+                    :class="{ 'text-blue-400': ucFirst(props.user.roles[0]['name']) === ucFirst(role['name']) }"
+                    class="flex items-center justify-between"
+                >
+                    <span v-text="role['name']" />
+                    <span v-if="ucFirst(props.user.roles[0]['name']) === ucFirst(role['name'])">&check;</span>
+                </div>
+            </template>
+        </el-option>
     </el-select>
 </template>
 

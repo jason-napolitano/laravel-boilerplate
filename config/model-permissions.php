@@ -5,9 +5,9 @@ return [
         'category' => \App\Models\Category::class,
     ],
     'permissions' => [
-        'restore',
+        'read',
         'update',
         'delete',
-        'read',
+        'restore',
     ],
 ];

@@ -1,6 +1,6 @@
 <template>
     <dashboard-layout :title="`${props.model['name']} Category`">
-        <template #headingRight v-if="can('delete', props.model)">
+        <template #headingRight v-if="can('delete', $page.props.auth.user, props.model)">
             <el-button type="danger" @click="deleteCategory(props.model)">Delete Category</el-button>
         </template>
         <div class="space-y-4">

@@ -14,7 +14,7 @@
                 />
             </div>
             <div class="col-span-9">
-                <update-settings :settings="props.settings" />
+                <update-settings />
             </div>
         </div>
     </dashboard-layout>

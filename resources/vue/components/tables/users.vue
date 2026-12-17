@@ -74,6 +74,7 @@ import EmailLink from '@/components/links/email-link.vue'
 import PageLink from '@/components/links/page-link.vue'
 import Pagination from '@/components/pagination.vue'
 import { Ban, Trash2 } from 'lucide-vue-next'
+import { useIpFormatting } from '@/composables/useIpFormatting'
 
 // --------------------------------------------------------
 // component props
