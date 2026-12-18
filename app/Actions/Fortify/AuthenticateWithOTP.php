@@ -38,14 +38,15 @@ namespace App\Actions\Fortify {
                 ]);
             }
 
-            // Rehash the password if Laravel requires it.
+            // rehash the password (if required)
             if (config('hashing.rehash_on_login', true) && method_exists($provider, 'rehashPasswordIfRequired')) {
                 $provider->rehashPasswordIfRequired($user, $credentials);
             }
 
+            // clear the rate limiter
             $this->limiter->clear($request);
 
-            // Generate the OTP.
+            // generate the otp
             $result = $this->otp->create($user);
 
             try {
@@ -58,13 +59,13 @@ namespace App\Actions\Fortify {
                 throw $exception;
             }
 
-            // Store the pending challenge in the session.
+            // store the pending challenge in the session
             $request->session()->put([
                 'auth.otp.challenge' => $result['challenge'],
-                'auth.otp.remember' => $request->boolean('remember'),
+                'auth.otp.remember'  => $request->boolean('remember'),
             ]);
 
-            // IMPORTANT: We do not authenticate the user here.
+            // redirect
             return redirect()->route('otp.challenge');
         }
     }
