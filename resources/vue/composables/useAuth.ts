@@ -15,7 +15,7 @@ export function useAuth() {
     const loggedIn: boolean = !!auth.value.user
 
     /** --------------------------------------------
-     * Is `user` the same user being passed through the
+     * is `user` the same user being passed through the
      * request pipeline
      */
     function isCurrentUser(user: User): boolean {
@@ -23,44 +23,49 @@ export function useAuth() {
     }
 
     /** --------------------------------------------
-     * Can a user perform a certain action (or actions)?
+     * internal permissions check - used with can()
+     * and cannot()
      */
     function check(permissions: string | string[], model?: { id: number | string }): boolean {
+        // get the permissions from inertia's props
         const globalPermissions = auth.value.permissions.map((permission: Permission) => permission.name)
 
+        // get the permissions for a specific model (or models)
         const modelPermissions = (model && auth.value.model_permissions?.id === model.id ? auth.value.model_permissions.permissions : []).map(
             (permission) => permission.name,
         )
 
+        // combine all permissions into one array
         const available = [...globalPermissions, ...modelPermissions]
 
+        // run the admin wildcard check
         if (available.includes('*')) {
             return true
         }
 
+        // determine the type of permissions passed through
         const requested = typeof permissions === 'string' ? [permissions] : permissions
 
+        // run the permissions check
         return requested.every((permission) => available.includes(permission))
     }
 
     /** --------------------------------------------
-     * Is `user` the same user being passed through the
-     * request pipeline, and can they perform a certain
-     * action (or actions)?
+     * can a user perform a certain action (or actions)?
      */
     function can(permissions: string[] | string, user: User = null, model?: { id: number | string }): boolean {
         return user ? check(permissions, model) && isCurrentUser(user) : check(permissions, model)
     }
 
     /** --------------------------------------------
-     * Return the opposite of `can()`
+     * return the opposite of `can()`
      */
     function cannot(permissions: string[] | string, user: User = null, model?: { id: number | string }): boolean {
         return !can(permissions, user, model)
     }
 
     /** --------------------------------------------
-     * Reset Password action
+     * reset Password action
      */
     function resetPassword(form) {
         form.post(route('password.update'), {
@@ -76,7 +81,7 @@ export function useAuth() {
     }
 
     /** --------------------------------------------
-     * Forgot Password action
+     * forgot Password action
      */
     function forgotPassword(email: string) {
         router.post(
@@ -97,7 +102,7 @@ export function useAuth() {
     }
 
     /** --------------------------------------------
-     * Login action
+     * login action
      */
     function login(form) {
         form.post(route('login.store'), {
@@ -113,7 +118,7 @@ export function useAuth() {
     }
 
     /** --------------------------------------------
-     * Register action
+     * register action
      */
     function register(form) {
         form.post(route('register.store'), {
@@ -129,7 +134,7 @@ export function useAuth() {
     }
 
     /** --------------------------------------------
-     * Logout action
+     * logout action
      */
     function logout(): void {
         ElMessageBox.confirm('This action will terminate your current session. Continue?', 'Warning', {
