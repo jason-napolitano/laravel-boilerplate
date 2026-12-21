@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers\Auth {
 
+    use App\Http\Middleware\Attributes\AbortIfDisabled;
     use App\Http\Requests\Auth\PasswordResetRequest;
-    use App\Http\Traits\ChecksApplicationSettings;
     use Illuminate\Auth\Events\PasswordReset;
     use Illuminate\Support\Facades\Password;
     use Illuminate\Http\RedirectResponse;
@@ -16,22 +16,18 @@ namespace App\Http\Controllers\Auth {
 
     class ResetPasswordController extends Controller
     {
-        use ChecksApplicationSettings;
-
+        #[AbortIfDisabled('enable_reset_password', 404)]
         public function edit(Request $request, string $token): Response
         {
-            $this->abortWhenDisabled('enable_reset_password');
-
             return inertia('auth/reset-password', [
                 'email' => $request->query('email', ''),
                 'token' => $token,
             ]);
         }
 
+        #[AbortIfDisabled('enable_reset_password')]
         public function update(PasswordResetRequest $request): RedirectResponse
         {
-            $this->abortWhenDisabled('enable_reset_password', 403);
-
             $request->validated();
 
             $status = Password::reset(

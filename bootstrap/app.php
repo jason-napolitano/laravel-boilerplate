@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Http\Middleware\AddLinkHeadersForPreloadedAssets;
+use App\Http\Middleware\AbortIfSettingIsDisabled;
 use App\Http\Middleware\EnsureUserIsNotBanned;
 use App\Http\Middleware\HandleInertiaRequests;
 use Illuminate\Foundation\Configuration;
@@ -31,6 +32,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->web(
             append: [
                 AddLinkHeadersForPreloadedAssets::class,
+                AbortIfSettingIsDisabled::class,
                 HandleInertiaRequests::class,
                 EnsureUserIsNotBanned::class,
             ]

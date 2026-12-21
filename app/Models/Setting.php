@@ -38,5 +38,12 @@ namespace App\Models {
                 'enable_2fa'            => 'boolean',
             ];
         }
+
+        public static function isEnabled(string $setting): bool
+        {
+            $settings = static::query()->first();
+
+            return (bool) $settings?->getAttribute($setting);
+        }
     }
 }

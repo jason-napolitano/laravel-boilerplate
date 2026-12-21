@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers\Auth {
 
-    use App\Http\Traits\ChecksApplicationSettings;
+    use App\Http\Middleware\Attributes\AbortIfDisabled;
     use Illuminate\Support\Facades\Password;
     use Illuminate\Http\RedirectResponse;
     use App\Http\Controllers\Controller;
@@ -11,19 +11,15 @@ namespace App\Http\Controllers\Auth {
 
     class ForgotPasswordController extends Controller
     {
-        use ChecksApplicationSettings;
-
+        #[AbortIfDisabled('enable_reset_password', 404)]
         public function create(): Response
         {
-            $this->abortWhenDisabled('enable_reset_password');
-
             return inertia('auth/forgot-password');
         }
 
+        #[AbortIfDisabled('enable_reset_password')]
         public function store(Request $request): RedirectResponse
         {
-            $this->abortWhenDisabled('enable_reset_password', 403);
-
             $request->validate([
                 'email' => ['required', 'email', 'exists:users,email'],
             ]);
