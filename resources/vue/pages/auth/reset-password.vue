@@ -23,8 +23,8 @@
 <script setup lang="ts">
 // --------------------------------------------------------
 // imports
+import type { ResetPasswordForm } from '@/types/forms/auth'
 import AuthLayout from '@/layouts/auth.vue'
-import { ElNotification } from 'element-plus'
 
 // --------------------------------------------------------
 // props
@@ -37,7 +37,7 @@ const props = defineProps<PageProps>()
 
 // --------------------------------------------------------
 // form data
-const form = useForm({
+const form = useForm<ResetPasswordForm>({
     token: props.token,
     email: props.email,
     password: '',
@@ -48,7 +48,3 @@ const form = useForm({
 // form action
 const { resetPassword } = useAuth()
 </script>
-
-<style scoped>
-/* --- */
-</style>

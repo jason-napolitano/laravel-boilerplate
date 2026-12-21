@@ -19,12 +19,12 @@
 // --------------------------------------------------------
 // imports
 import PasskeyVerify from '@/components/passkeys/verify.vue'
+import type { LoginForm } from '@/types/forms/auth'
 import AuthLayout from '@/layouts/auth.vue'
-import { ElNotification } from 'element-plus'
 
 // --------------------------------------------------------
 // form data
-const form = useForm({
+const form = useForm<LoginForm>({
     email: '',
     password: '',
     remember: false,

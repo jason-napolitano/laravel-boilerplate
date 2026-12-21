@@ -26,17 +26,18 @@
 <script setup lang="ts">
 // --------------------------------------------------------
 // imports
+import type { RegisterForm } from '@/types/forms/auth'
 import AuthLayout from '@/layouts/auth.vue'
 
 // --------------------------------------------------------
 // form data
-const form = useForm({
-    username: '',
-    name: '',
-    email: '',
-    password: '',
-    password_confirmation: '',
-})
+const form = useForm <RegisterForm>({
+        username: '',
+        name: '',
+        email: '',
+        password: '',
+        password_confirmation: '',
+    })
 
 // --------------------------------------------------------
 // form action

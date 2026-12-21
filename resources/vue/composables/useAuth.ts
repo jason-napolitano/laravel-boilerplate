@@ -1,5 +1,6 @@
+import { ResetPasswordForm, RegisterForm, LoginForm } from '@/types/forms/auth'
 import { Permission, SharedData, User } from '@/types'
-import { router } from '@inertiajs/vue3'
+import { InertiaForm, router } from '@inertiajs/vue3'
 
 export function useAuth() {
     // ---------------------------------------------
@@ -66,19 +67,18 @@ export function useAuth() {
 
     /** --------------------------------------------
      * reset Password action
-     */
-    function resetPassword(form) {
-        form.post(route('password.update'), {
-            onSuccess: () => {
-                form.reset('password', 'password_confirmation')
-                ElNotification({
-                    type: 'success',
-                    message: 'Password updated successfully',
-                    position: 'bottom-right',
-                })
-            },
-        })
-    }
+     */function resetPassword(form: InertiaForm<ResetPasswordForm>) {
+         form.post(route('password.update'), {
+             onSuccess: () => {
+                 form.reset('password', 'password_confirmation')
+                 ElNotification({
+                     type: 'success',
+                     message: 'Password updated successfully',
+                     position: 'bottom-right',
+                 })
+             },
+         })
+     }
 
     /** --------------------------------------------
      * forgot Password action
@@ -104,7 +104,7 @@ export function useAuth() {
     /** --------------------------------------------
      * login action
      */
-    function login(form) {
+    function login(form: InertiaForm<LoginForm>) {
         form.post(route('login.store'), {
             onSuccess: () => {
                 form.reset()
@@ -120,7 +120,7 @@ export function useAuth() {
     /** --------------------------------------------
      * register action
      */
-    function register(form) {
+    function register(form: InertiaForm<RegisterForm>) {
         form.post(route('register.store'), {
             onSuccess: () => {
                 form.reset()
