@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Auth {
 
     use App\Http\Requests\Auth\PasswordResetRequest;
+    use App\Http\Traits\ChecksApplicationSettings;
     use Illuminate\Auth\Events\PasswordReset;
     use Illuminate\Support\Facades\Password;
     use Illuminate\Http\RedirectResponse;
@@ -15,9 +16,11 @@ namespace App\Http\Controllers\Auth {
 
     class ResetPasswordController extends Controller
     {
+        use ChecksApplicationSettings;
+
         public function edit(Request $request, string $token): Response
         {
-            abort_if(!$this->settings->enable_reset_password, 404);
+            $this->abortWhenDisabled('enable_reset_password');
 
             return inertia('auth/reset-password', [
                 'email' => $request->query('email', ''),
@@ -27,7 +30,7 @@ namespace App\Http\Controllers\Auth {
 
         public function update(PasswordResetRequest $request): RedirectResponse
         {
-            abort_if(!$this->settings->enable_reset_password, 403);
+            $this->abortWhenDisabled('enable_reset_password', 403);
 
             $request->validated();
 

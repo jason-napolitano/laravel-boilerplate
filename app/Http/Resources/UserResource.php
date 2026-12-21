@@ -29,9 +29,7 @@ namespace App\Http\Resources {
                 'name'          => $this->name,
                 'email'         => $this->email,
                 'biography'     => $this->biography,
-                'permissions'   => $this->getAllPermissions()
-                    ->unique('id')
-                    ->values(),
+                'permissions'   => $this->getAllPermissions()->unique('id')->values(),
                 'roles'         => $this->roles,
                 'is_admin'      => $this->hasRole(config('auth.defaults.default_admin_role'))
             ];

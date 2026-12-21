@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Auth {
 
+    use App\Http\Traits\ChecksApplicationSettings;
     use Illuminate\Support\Facades\Password;
     use Illuminate\Http\RedirectResponse;
     use App\Http\Controllers\Controller;
@@ -10,16 +11,18 @@ namespace App\Http\Controllers\Auth {
 
     class ForgotPasswordController extends Controller
     {
+        use ChecksApplicationSettings;
+
         public function create(): Response
         {
-            abort_if(!$this->settings->enable_reset_password, 404);
+            $this->abortWhenDisabled('enable_reset_password');
 
             return inertia('auth/forgot-password');
         }
 
         public function store(Request $request): RedirectResponse
         {
-            abort_if(!$this->settings->enable_reset_password, 403);
+            $this->abortWhenDisabled('enable_reset_password', 403);
 
             $request->validate([
                 'email' => ['required', 'email', 'exists:users,email'],

@@ -69,7 +69,8 @@ export function useAuth() {
 
     /** --------------------------------------------
      * reset Password action
-     */ function resetPassword(form: InertiaForm<ResetPasswordForm>) {
+     */
+    function resetPassword(form: InertiaForm<ResetPasswordForm>) {
         form.post(route('password.update'), {
             onSuccess: () => {
                 form.reset('password', 'password_confirmation')

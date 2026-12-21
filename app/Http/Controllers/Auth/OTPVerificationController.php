@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Auth {
 
+    use App\Http\Traits\ChecksApplicationSettings;
     use Illuminate\Validation\ValidationException;
     use App\Notifications\Auth\OTPNotification;
     use Illuminate\Http\RedirectResponse;
@@ -13,6 +14,8 @@ namespace App\Http\Controllers\Auth {
 
     class OTPVerificationController extends Controller
     {
+        use ChecksApplicationSettings;
+
         public function __construct(protected OTPService $otp)
         {
             parent::__construct();
@@ -20,7 +23,7 @@ namespace App\Http\Controllers\Auth {
 
         public function create(Request $request): Response|RedirectResponse
         {
-            abort_if(!$this->settings->enable_otp_support, 404);
+            $this->abortWhenDisabled('enable_otp_support');
 
             $challenge = $request->session()->get('auth.otp.challenge');
 
@@ -38,6 +41,8 @@ namespace App\Http\Controllers\Auth {
          */
         public function store(Request $request): RedirectResponse
         {
+            $this->abortWhenDisabled('enable_otp_support', 403);
+
             $request->validate([
                 'code' => ['required', 'digits:6'],
             ]);
