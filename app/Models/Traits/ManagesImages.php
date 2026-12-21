@@ -2,7 +2,7 @@
 
 namespace App\Models\Traits {
 
-    use Illuminate\Support;
+    use Illuminate\Support\Facades\Storage;
 
     trait ManagesImages
     {
@@ -23,17 +23,13 @@ namespace App\Models\Traits {
             ]);
 
             // replace / upload the file into disk storage
-            Support\Facades\Storage::disk('public')->putFileAs(
-                $directory,
-                $file,
-                $filename . '.' . $file->getClientOriginalExtension()
-            );
+            Storage::disk('public')->putFileAs($directory, $file, $filename . '.' . $file->getClientOriginalExtension());
         }
 
         public function deleteImage(string $column = 'image', bool $updateModel = true): void
         {
             // delete the old image from disk storage
-            Support\Facades\Storage::disk('public')->delete(
+            Storage::disk('public')->delete(
                 str_replace('storage/', '', $this->$column)
             );
 

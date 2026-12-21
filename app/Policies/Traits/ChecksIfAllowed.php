@@ -23,11 +23,7 @@ namespace App\Policies\Traits {
             return $user->modelPermissions()
                 ->where('permissionable_type', $model->getMorphClass())
                 ->where('permissionable_id', $model->getKey())
-                ->whereHas(
-                    'permission',
-                    fn ($query) => $query
-                        ->where('name', $permission)
-                )
+                ->whereHas('permission', fn ($query) => $query->where('name', $permission))
                 ->exists();
         }
     }

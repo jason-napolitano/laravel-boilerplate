@@ -46,6 +46,7 @@ namespace App\Http\Controllers {
             ]);
         }
 
+        #[Authorize('create', Models\User::class)]
         public function store(Requests\Users\CreateUserRequest $request): Http\RedirectResponse
         {
             $user = Models\User::create($request->validated());
@@ -54,6 +55,7 @@ namespace App\Http\Controllers {
             return back();
         }
 
+        #[Authorize('update', 'user')]
         public function update(Requests\Users\UpdateUserRequest $request, Models\User $user): Http\RedirectResponse
         {
             $user->update($request->validated());

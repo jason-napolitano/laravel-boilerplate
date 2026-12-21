@@ -24,6 +24,7 @@ namespace App\Http\Controllers {
             return inertia('roles/index', compact('permissions', 'roles'));
         }
 
+        #[Authorize('create_role', Role::class)]
         public function store(StoreRoleRequest $request): RedirectResponse
         {
             $role = BaseRole::create($request->validated());

@@ -26,6 +26,7 @@ namespace App\Http\Controllers {
             return back();
         }
 
+        #[Authorize('update_app_logo', Setting::class)]
         public function updateImage(SettingsRequests\UpdateSiteLogoRequest $request, Setting $setting): RedirectResponse
         {
             $request->validated();

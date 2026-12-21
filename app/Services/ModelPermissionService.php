@@ -2,9 +2,9 @@
 
 namespace App\Services {
 
-    use App\Models\User;
-    use Illuminate\Database\Eloquent\Model;
     use Spatie\Permission\Models\Permission;
+    use Illuminate\Database\Eloquent\Model;
+    use App\Models\User;
 
     class ModelPermissionService
     {

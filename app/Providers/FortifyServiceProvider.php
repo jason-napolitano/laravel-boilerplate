@@ -15,11 +15,9 @@ namespace App\Providers {
 
     class FortifyServiceProvider extends ServiceProvider
     {
-        public function register(): void
-        {
-            //
-        }
-
+        /**
+         * Bootstrap services.
+         */
         public function boot(): void
         {
             // fortify login vue
@@ -44,6 +42,9 @@ namespace App\Providers {
             $this->runRateLimiters();
         }
 
+        /**
+         * Run the rate limiters
+         */
         private function runRateLimiters(): void
         {
             // login rate limiter

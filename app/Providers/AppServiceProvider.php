@@ -9,6 +9,9 @@ namespace App\Providers {
 
     class AppServiceProvider extends ServiceProvider
     {
+        /**
+         * Bootstrap services.
+         */
         public function boot(): void
         {
             Gate::before(static function ($user, $ability) {
