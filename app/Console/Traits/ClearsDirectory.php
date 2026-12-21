@@ -11,7 +11,7 @@ namespace App\Console\Traits {
          * lives within `/storage`
          *
          * @param string $directory
-         * @param bool $deleteSubDirectories
+         * @param bool   $deleteSubDirectories
          *
          * @return bool
          */
@@ -31,8 +31,8 @@ namespace App\Console\Traits {
 
             // for through each $file
             foreach ($files as $file) {
-                // ignore .gitignore files
-                if ($file->getFilename() === '.gitignore') {
+                // ignore .gitignore and .gitkeep files
+                if ($file->getFilename() === '.gitignore' || $file->getFilename() === '.gitkeep') {
                     continue;
                 }
 
