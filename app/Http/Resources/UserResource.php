@@ -2,8 +2,8 @@
 
 namespace App\Http\Resources {
 
-    use Illuminate\Http\Resources;
     use Illuminate\Http\Request;
+    use Illuminate\Http\Resources;
 
     class UserResource extends Resources\Json\JsonResource
     {
@@ -29,6 +29,11 @@ namespace App\Http\Resources {
                 'name'          => $this->name,
                 'email'         => $this->email,
                 'biography'     => $this->biography,
+                'permissions'   => $this->getAllPermissions()
+                    ->unique('id')
+                    ->values(),
+                'roles'         => $this->roles,
+                'is_admin'      => $this->hasRole(config('auth.defaults.default_admin_role'))
             ];
         }
     }

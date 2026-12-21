@@ -24,6 +24,13 @@ export function useAuth() {
     }
 
     /** --------------------------------------------
+     * is `user` an admin user?
+     */
+    function isAdmin(user: User): boolean {
+        return user.is_admin
+    }
+
+    /** --------------------------------------------
      * internal permissions check - used with can()
      * and cannot()
      */
@@ -39,23 +46,18 @@ export function useAuth() {
         // combine all permissions into one array
         const available = [...globalPermissions, ...modelPermissions]
 
-        // run the admin wildcard check
-        if (available.includes('*')) {
-            return true
-        }
-
         // determine the type of permissions passed through
         const requested = typeof permissions === 'string' ? [permissions] : permissions
 
         // run the permissions check
-        return requested.every((permission) => available.includes(permission))
+        return requested.every((permission) => available.includes(permission) || available.includes('*'))
     }
 
     /** --------------------------------------------
      * can a user perform a certain action (or actions)?
      */
     function can(permissions: string[] | string, user: User = null, model?: { id: number | string }): boolean {
-        return user ? check(permissions, model) && isCurrentUser(user) : check(permissions, model)
+        return user ? (isAdmin(auth.value.user) || isCurrentUser(user)) && check(permissions, model) : check(permissions, model)
     }
 
     /** --------------------------------------------
@@ -67,18 +69,18 @@ export function useAuth() {
 
     /** --------------------------------------------
      * reset Password action
-     */function resetPassword(form: InertiaForm<ResetPasswordForm>) {
-         form.post(route('password.update'), {
-             onSuccess: () => {
-                 form.reset('password', 'password_confirmation')
-                 ElNotification({
-                     type: 'success',
-                     message: 'Password updated successfully',
-                     position: 'bottom-right',
-                 })
-             },
-         })
-     }
+     */ function resetPassword(form: InertiaForm<ResetPasswordForm>) {
+        form.post(route('password.update'), {
+            onSuccess: () => {
+                form.reset('password', 'password_confirmation')
+                ElNotification({
+                    type: 'success',
+                    message: 'Password updated successfully',
+                    position: 'bottom-right',
+                })
+            },
+        })
+    }
 
     /** --------------------------------------------
      * forgot Password action
@@ -152,6 +154,7 @@ export function useAuth() {
         resetPassword,
         loggedIn,
         register,
+        isAdmin,
         logout,
         cannot,
         login,

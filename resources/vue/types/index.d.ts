@@ -100,6 +100,7 @@ export interface User extends DatabaseRecord {
     avatar?: string
     website?: string
     username: string
+    is_admin: boolean
     is_banned: boolean
     biography?: string
     permissions: Permission[]

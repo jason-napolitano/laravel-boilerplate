@@ -7,7 +7,7 @@
             <aside class="w-1/4 md:w-1/5">
                 <user-image
                     :can-update="can('update_profile_image', props.user)"
-                    :can-delete="can('delete_profile_image')"
+                    :can-delete="can('delete_profile_image', props.user)"
                     image-class="h-full w-full object-cover"
                     delete-route="users.image.destroy"
                     upload-route="users.image"
@@ -73,8 +73,8 @@
 <script setup lang="ts">
 // --------------------------------------------------------
 // imports
-import PasswordForm from '@/components/forms/users/password.vue'
 import RegisterPasskey from '@/components/passkeys/register.vue'
+import PasswordForm from '@/components/forms/users/password.vue'
 import PassKeysTable from '@/components/passkeys/table.vue'
 import EmailLink from '@/components/links/email-link.vue'
 import EditForm from '@/components/forms/users/edit.vue'
@@ -91,7 +91,7 @@ const props = defineProps<{
 
 // --------------------------------------------------------
 // auth checks
-const { logout, isCurrentUser, can, forgotPassword } = useAuth()
+const { logout, isCurrentUser, can } = useAuth()
 
 // --------------------------------------------------------
 // string manipulation
