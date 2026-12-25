@@ -60,7 +60,7 @@ namespace App\Http\Controllers {
         {
             $user->update($request->validated());
 
-            return to_route('users.show', $user);
+            return back();
         }
 
         #[Authorize('delete', 'user')]

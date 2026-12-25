@@ -14,11 +14,7 @@ Route::middleware(['guest'])->group(function () {
 
     // ------------------------------------------------------------------------
     // login
-    // Route::post('login', [Controllers\Auth\AuthenticationController::class, 'store'])
-    //     ->name('login.store');
-
-    // Route::get('login', [Controllers\Auth\AuthenticationController::class, 'index'])
-    //     ->name('login');
+    // handled within the FortifyServiceProvider class
 
     // ------------------------------------------------------------------------
     // password reset

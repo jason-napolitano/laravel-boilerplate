@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers\Auth {
 
-    use App\Http\Middleware\Attributes\AbortIfDisabled;
     use Illuminate\Validation\ValidationException;
     use App\Notifications\Auth\OTPNotification;
     use Illuminate\Http\RedirectResponse;
@@ -19,7 +18,6 @@ namespace App\Http\Controllers\Auth {
             parent::__construct();
         }
 
-        #[AbortIfDisabled('enable_otp_support', 404)]
         public function create(Request $request): Response|RedirectResponse
         {
             $challenge = $request->session()->get('auth.otp.challenge');
@@ -33,10 +31,6 @@ namespace App\Http\Controllers\Auth {
             ]);
         }
 
-        /**
-         * Verify the OTP and authenticate the user.
-         */
-        #[AbortIfDisabled('enable_otp_support')]
         public function store(Request $request): RedirectResponse
         {
             $request->validate([
@@ -73,7 +67,6 @@ namespace App\Http\Controllers\Auth {
             return redirect()->intended(config('fortify.home'));
         }
 
-        #[AbortIfDisabled('enable_otp_support')]
         public function resend(Request $request): RedirectResponse
         {
             $challenge = $request->session()->get('auth.otp.challenge');

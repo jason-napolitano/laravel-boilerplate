@@ -17,19 +17,19 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::resource('users', Controllers\UserController::class);
 
         Route::prefix('users')->group(function () {
-            Route::delete('{user}/image', [Controllers\UserController::class, 'destroyImage'])
+            Route::delete('{user}/delete-image', [Controllers\UserController::class, 'destroyImage'])
                 ->name('users.image.destroy');
 
-            Route::post('{user}/image', [Controllers\UserController::class, 'updateImage'])
+            Route::post('{user}/update-image', [Controllers\UserController::class, 'updateImage'])
                 ->name('users.image');
 
             Route::post('{user}/ban', [Controllers\UserController::class, 'toggleBan'])
                 ->name('users.ban');
 
-            Route::patch('{user}/role', [Controllers\UserController::class, 'updateRole'])
+            Route::patch('{user}/update-role', [Controllers\UserController::class, 'updateRole'])
                 ->name('users.role.update');
 
-            Route::patch('{user}/permission', [Controllers\UserController::class, 'updatePermission'])
+            Route::patch('{user}/update-permission', [Controllers\UserController::class, 'updatePermission'])
                 ->name('users.permission.update');
         });
 
@@ -56,7 +56,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
                 ->name('permissions.store');
         });
 
-        Route::patch('users/{user}/model-permissions', Controllers\UserModelPermissionController::class)
+        Route::patch('users/{user}/update-model-permissions', Controllers\UserModelPermissionController::class)
             ->name('users.model-permissions.update');
 
         // ------------------------------------------------------------------------
@@ -73,8 +73,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
         });
     });
 
-
-
+    // ------------------------------------------------------------------------
+    // categories
     Route::get('categories', [Controllers\CategoryController::class, 'index'])
         ->name('categories.index');
 
