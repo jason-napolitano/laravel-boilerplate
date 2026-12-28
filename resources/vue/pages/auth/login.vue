@@ -8,6 +8,9 @@
                 <el-input toggleMask name="password" type="password" v-model="form.password" show-password />
             </el-form-item>
             <el-form-item>
+                <el-checkbox v-model="form.remember"> Remember this account </el-checkbox>
+            </el-form-item>
+            <el-form-item>
                 <el-button size="default" native-type="submit" class="w-full" :loading="form.processing"> Submit </el-button>
             </el-form-item>
         </el-form>

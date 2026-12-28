@@ -15,7 +15,7 @@ namespace App\Providers {
         public function boot(): void
         {
             Gate::before(static function ($user, $ability) {
-                return $user->hasRole('admin') ? true : null;
+                return $user->hasRole(config('auth.defaults.default_admin_role')) ? true : null;
             });
 
             Event::listen(Login::class, static function (Login $login) {
