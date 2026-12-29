@@ -1,7 +1,7 @@
 <template>
     <el-button :icon="SquarePen" @click="toggleDialog"> Create User </el-button>
 
-    <el-dialog v-model="dialogOpen" width="450">
+    <el-dialog v-model="dialogOpen" width="450" title="Create User">
         <el-form @submit.prevent="submit">
             <el-row>
                 <el-col :span="12">
@@ -35,7 +35,7 @@
             </el-row>
 
             <el-form-item label="Role">
-                <el-select v-model="form.role_id">
+                <el-select v-model="form.role_id" filterable>
                     <el-option v-for="role in props.roles" :key="role['id']" :value="role['id']" :label="role['name']" />
                 </el-select>
             </el-form-item>
