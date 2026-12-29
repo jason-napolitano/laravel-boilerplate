@@ -16,13 +16,43 @@
                     <div class="text-center">Authorization</div>
                 </template>
 
-                <el-table-column label="Role" v-if="props.showRoles">
+                <el-table-column v-if="props.showRoles">
+                    <template #header>
+                        <div class="flex items-center justify-between">
+                            <span>Roles</span>
+                            <el-popover placement="left-start" width="300">
+                                <template #reference>
+                                    <BadgeInfo class="h-4 cursor-help" />
+                                </template>
+                                <template #default>
+                                    <span class="flex text-justify">
+                                        Toggles the role for a user which grants access to grouped permissions.
+                                    </span>
+                                </template>
+                            </el-popover>
+                        </div>
+                    </template>
                     <template #default="scope">
                         <update-role :roles="props.roles" :user="scope.row" />
                     </template>
                 </el-table-column>
 
-                <el-table-column label="Permissions" v-if="props.showPermissions">
+                <el-table-column v-if="props.showPermissions">
+                    <template #header>
+                        <div class="flex items-center justify-between">
+                            <span>Permissions</span>
+                            <el-popover placement="left-start" width="300">
+                                <template #reference>
+                                    <BadgeInfo class="h-4 cursor-help" />
+                                </template>
+                                <template #default>
+                                    <span class="flex text-justify">
+                                        Toggles permissions for a specific user that are not included within a role.
+                                    </span>
+                                </template>
+                            </el-popover>
+                        </div>
+                    </template>
                     <template #default="scope">
                         <update-permission :permissions="props.permissions" :user="scope.row" />
                     </template>
@@ -70,9 +100,9 @@
 import UpdatePermission from '@/components/forms/users/update-permission.vue'
 import UpdateRole from '@/components/forms/users/update-role.vue'
 import { PaginatedUsers, Role, Permission } from '@/types'
+import { Ban, Trash2, BadgeInfo } from 'lucide-vue-next'
 import PageLink from '@/components/links/page-link.vue'
 import Pagination from '@/components/pagination.vue'
-import { Ban, Trash2 } from 'lucide-vue-next'
 
 // --------------------------------------------------------
 // component props
